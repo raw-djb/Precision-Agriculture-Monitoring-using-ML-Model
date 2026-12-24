@@ -1,5 +1,3 @@
-"""Turn the saved fold results (results/ml_cache) and test results into tables, schema files and figures.
-    python src/ml_report.py            (after ml_run.py and ml_test.py)"""
 import gzip
 import hashlib
 import json
@@ -16,7 +14,7 @@ from plot_style import plt, save
 
 OUT = C.ROOT / "results" / "tables" / "ml"
 PRED = C.ROOT / "results" / "predictions"
-BINOME = "BXX"          # pair number unknown; replace before submission
+BINOME = "BXX"          
 EXP = json.loads((C.ROOT / "config" / "experiments.json").read_text())
 SCENARIOS, MODELS, BASELINES = EXP["scenarios"], EXP["models"], EXP["baselines"]
 KEYS = ["target", "scenario", "config", "scheme", "model"]
