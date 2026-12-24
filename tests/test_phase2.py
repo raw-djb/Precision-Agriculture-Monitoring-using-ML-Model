@@ -1,4 +1,3 @@
-"""Phase 2 tests: cleaned tables, temporal features without future information, output schemas."""
 import json
 
 import numpy as np
@@ -54,9 +53,9 @@ def test_engineered_feature_counts(raw_df):
 
 def test_no_forbidden_predictors_in_any_scenario(raw_df):
     for name, s in TF.feature_sets(raw_df).items():
-        P.check_features(s["base"] + s["engineered"])           # raises ValueError if a forbidden column is present
+        P.check_features(s["base"] + s["engineered"])          
         roots = {c.split("__")[0] for c in s["engineered"] if "__" in c}
-        assert roots <= set(s["base"]), name                      # history only of variables that belong to the scenario
+        assert roots <= set(s["base"]), name                      
         assert "horizon_h" not in s["engineered"] and "target_time" not in s["engineered"]
 
 
@@ -95,9 +94,9 @@ def test_preprocessor_is_unfitted_and_learns_from_training_rows_only():
     with pytest.raises(NotFittedError):
         check_is_fitted(pre)
     X = pd.DataFrame({"soil_ph": [1.0, 2.0, 3.0, 100.0], "co2_ppm": [10.0, 20.0, 30.0, 40.0], "crop_type": ["a", "b", "a", "b"]})
-    fitted = pre.fit(X.iloc[:3])                                  # fitted on the first 3 rows only
+    fitted = pre.fit(X.iloc[:3])                                 
     imputer = fitted.named_transformers_["num"].named_steps["impute"]
-    assert imputer.statistics_.tolist() == [2.0, 20.0]            # medians of the training rows, not of all 4 rows
+    assert imputer.statistics_.tolist() == [2.0, 20.0]           
 
 
 @pytest.mark.parametrize("name,ncol", [("Exploratory_Data.csv", 33), ("Exploratory_temporal.csv", 18)])
