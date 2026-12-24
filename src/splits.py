@@ -1,5 +1,3 @@
-"""Chronological design: development | gap | final test, purged by target time.
-Phase 1 only previews counts; no split files are written."""
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import TimeSeriesSplit
@@ -13,7 +11,7 @@ def boundaries(df, test_fraction=TEST_FRACTION, gap_hours=GAP_HOURS):
 
 
 def purge(train, validation_start):
-    """Keep training rows that have a target observed before validation begins."""
+
     return train[(train.status == "ok") & (train.target_time < validation_start)]
 
 
@@ -22,7 +20,7 @@ def preview(targets, gap_start, test_start, gap_hours=GAP_HOURS, n_splits=5):
     dev = d[d[TIME] < gap_start]
     test = d[(d[TIME] >= test_start) & (d.status == "ok")]
     dev_ok = purge(dev, test_start)
-    # folds are cut on distinct timestamps so that equal times never straddle a boundary
+
     times = np.array(sorted(dev[TIME].unique()))
     folds = []
     for k, (_, val_idx) in enumerate(TimeSeriesSplit(n_splits=n_splits).split(times), 1):
@@ -45,7 +43,7 @@ def preview(targets, gap_start, test_start, gap_hours=GAP_HOURS, n_splits=5):
 
 
 def persistence(targets, test_start):
-    """Development only: how often the target equals the current label."""
+
     d = purge(targets, test_start)
     p = d.target_label.value_counts(normalize=True)
     return {"n": len(d), "agreement": float((d.environmental_condition == d.target_label).mean()),
