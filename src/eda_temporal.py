@@ -1,4 +1,3 @@
-"""Temporal analysis (workflow Phase 2, steps 1, 3 and 4; assignment 5.2)."""
 import warnings
 import numpy as np
 import pandas as pd
@@ -112,7 +111,7 @@ def cycles_and_drift(df, num):
 
 
 def dependence(df, num):
-    """ACF/PACF and tests on the merged 30-minute stream, raw and with the hour-of-day mean removed."""
+    
     d = df.sort_values("timestamp").reset_index(drop=True)
     rows = []
     for col in num:
@@ -142,7 +141,6 @@ def dependence(df, num):
     fig.suptitle("Merged 30-minute stream (consecutive rows come from different sensors)", y=1.0)
     save(fig, "temporal", "acf_pacf.png")
 
-    # per sensor: correlation between readings separated by about the same elapsed time
     pairs = []
     for _, g in d.groupby(C.SENSOR):
         t = g.timestamp.to_numpy()
@@ -173,10 +171,7 @@ def dependence(df, num):
 
 
 def lead_lag(df):
-    """Lags in steps of 30 minutes on the merged stream, -6 h to +6 h.
 
-    Positive lag: predictor taken BEFORE the response (usable).
-    Negative lag: predictor taken AFTER the response (future information, flagged)."""
     d = df.sort_values("timestamp").reset_index(drop=True)
     pairs = [("solar_radiation_w_m2", "air_temperature_c"), ("solar_radiation_w_m2", "soil_temperature_c"),
              ("air_temperature_c", "soil_temperature_c"), ("air_temperature_c", "relative_humidity_pct"),
@@ -223,7 +218,7 @@ def sensor_trends():
     t = t[t.node_id != "ALL"].reset_index(drop=True)
     order = np.argsort(t.trend_pval.to_numpy())
     m = len(t)
-    passed = t.trend_pval.to_numpy()[order] <= 0.05 * np.arange(1, m + 1) / m        # Benjamini-Hochberg
+    passed = t.trend_pval.to_numpy()[order] <= 0.05 * np.arange(1, m + 1) / m       
     k = passed.nonzero()[0].max() + 1 if passed.any() else 0
     t["significant_after_fdr"] = False
     t.loc[order[:k], "significant_after_fdr"] = True
