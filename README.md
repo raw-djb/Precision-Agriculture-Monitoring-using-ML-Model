@@ -1,189 +1,505 @@
-# Precision Agriculture Monitoring (Master 1 mini-project, Part 1)
+# Precision Agriculture Monitoring Using Machine Learning
 
-Target column: `environmental_condition` (future value per sensor: T1 = next reading of the same sensor, T2 = about 24 h later).
-Status and decisions: `PROJECT_PROGRESS.md`. Files added to complete this ZIP: `MISSING_FILES_REPORT.md`.
+**Master 1 Mini-Project — Part 1**
 
-> **This ZIP does not contain the dataset.** You must add `precision_agriculture_dataset.csv` yourself (step 2).
-> **Nothing in this ZIP was executed or tested by the person who completed the missing files.** Run the commands below and check the results yourself (section 9).
+A reproducible machine learning pipeline for monitoring agricultural environmental conditions, analyzing sensor data, and predicting future environmental states.
 
 ---
 
-## 1. What to install (Windows 10/11)
+## 1. Project Overview
 
-| Software | Needed for | Notes |
+This project investigates how machine learning can be used to monitor agricultural environments using historical sensor measurements.
+
+The workflow covers:
+
+- Dataset auditing and data-quality assessment.
+- Exploratory Data Analysis (EDA).
+- Temporal feature engineering.
+- Future environmental-condition prediction.
+- Leakage-aware preprocessing and validation.
+- Comparison of machine learning models and preprocessing strategies.
+- Reproducible experiment management and reporting.
+
+The project uses environmental sensor measurements to study patterns in agricultural conditions and evaluate the feasibility of predicting future environmental states.
+
+## 2. Objectives
+
+The main objectives are to:
+
+1. Understand the structure, quality, and limitations of the dataset.
+2. Analyze environmental variables and their relationships.
+3. Investigate temporal patterns and class distributions.
+4. Construct prediction targets based on future sensor observations.
+5. Develop preprocessing pipelines that avoid data leakage.
+6. Compare machine learning models under consistent validation protocols.
+7. Evaluate generalization using chronological data splits.
+8. Document experimental decisions and limitations.
+
+## 3. Dataset
+
+The project uses an agricultural environmental sensor dataset containing:
+
+| Property | Description |
+|---|---|
+| Observations | 15,000 rows |
+| Variables | 32 columns |
+| Sensors | 30 |
+| Target variable | `environmental_condition` |
+| Classes | 5 |
+| Data type | Environmental and sensor measurements |
+
+The five environmental-condition classes are:
+
+- `Optimal`
+- `Dry_Stress`
+- `Adverse`
+- `High_Humidity`
+- `Heat_Stress`
+
+**Dataset location**
+
+Place the original dataset at:
+
+```text
+data/raw/precision_agriculture_dataset.csv
+```
+
+The pipeline verifies the original dataset using its SHA-256 hash:
+
+```text
+f7129d10677bdce18b177529f482f497e1f37732800eb32ab2415083528beba2
+```
+
+The original dataset is not assumed to be included in the repository. Its availability and redistribution permissions should be checked before sharing it.
+
+## 4. Prediction Targets
+
+Two prediction targets are investigated:
+
+| Target | Description | Role |
 |---|---|---|
-| **Python 3.13** (64-bit) from python.org | everything | During setup tick **"Add python.exe to PATH"** and **"py launcher"**. `requirements.txt` pins versions (pandas 3.0.5, numpy 2.5.3, scikit-learn 1.9.1 ...) that need a recent Python. 3.13 is the version the project was built with. |
-| **Notepad++ / VS Code** (optional) | reading files | |
-| **Node.js LTS** (optional) | only to rebuild the slides | The finished slides are already in `presentation/`. |
-| **Git** (optional) | submission repository | |
+| T1 | Environmental condition at the next observation of the same sensor | Primary target |
+| T2 | Environmental condition approximately 24 hours later | Secondary target |
 
-Open the project in a terminal: in File Explorer open the folder `precision_agriculture`, click the address bar, type `cmd`, press Enter. **Every command below is run from this folder** (the "project root", where `README.md` is). Keep the folder path short and without OneDrive, for example `C:\precision_agriculture`.
+T1 provides broader temporal coverage, while T2 investigates longer-term prediction feasibility.
 
-## 2. Put the original dataset in place (manual step)
+Target construction and feature engineering are performed with attention to temporal ordering and information leakage.
 
-Copy your file to exactly:
+## 5. Methodology
 
+### Phase 1 — Dataset Audit
+
+- Dataset integrity and structure verification.
+- Missing-value and duplicate analysis.
+- Target feasibility assessment.
+- Class distribution analysis.
+- Potential target leakage and proxy investigation.
+- Temporal and spatial coverage assessment.
+
+### Phase 2 — Data Preprocessing
+
+- Data cleaning and preprocessing decisions.
+- Target construction for T1 and T2.
+- Temporal feature engineering.
+- Feature-set definition.
+- Data validation and consistency checks.
+
+Learned preprocessing operations are designed to be fitted within training folds rather than on the complete dataset.
+
+### Phase 3 — Exploratory Data Analysis
+
+The EDA investigates:
+
+- Univariate distributions.
+- Relationships between environmental variables.
+- Correlations and multivariate patterns.
+- Class separability and imbalance.
+- Temporal behavior.
+- Spatial metadata reliability.
+- Dimensionality reduction and clustering.
+
+### Phase 4 — Machine Learning Experiments
+
+The experimental framework investigates different:
+
+- Prediction targets.
+- Feature scenarios.
+- Preprocessing configurations.
+- Validation strategies.
+- Machine learning algorithms.
+
+The model implementations include:
+
+- Logistic Regression.
+- Random Forest.
+- LightGBM.
+- Support Vector Machine (SVM).
+
+Additional configurations investigate scaling, imputation, class balancing, temporal features, and feature selection.
+
+**Validation strategies**
+
+- Repeated Stratified 10-Fold Cross-Validation (3 repetitions).
+- Stratified 5-Fold Cross-Validation.
+- Temporal validation.
+- Group-based validation.
+
+Macro F1-score is the primary evaluation metric because the target classes are imbalanced.
+
+The chronological test set is kept separate from model development and validation.
+
+### Phase 5 — Reporting and Presentation
+
+The reporting workflow is designed to generate:
+
+- Model comparison tables.
+- Experiment summaries.
+- Prediction outputs.
+- Feature-importance results.
+- Evaluation figures.
+- Final project report and presentation.
+
+The final testing and reporting stages depend on the required experiment outputs being available.
+
+## 6. Data Splitting and Leakage Prevention
+
+The dataset is divided chronologically into:
+
+| Partition | Rows |
+|---|---:|
+| Development | 11,952 |
+| Gap | 48 |
+| Test | 3,000 |
+
+A temporal gap is used to reduce leakage between development and test observations.
+
+The project also generates stratified, temporal, and group-based validation splits.
+
+Important safeguards include:
+
+- Consistent validation folds across model comparisons.
+- Temporal ordering for chronological evaluation.
+- Purging observations whose target periods cross validation boundaries.
+- Training-fold-only fitting of learned preprocessing.
+- Exclusion of identified leakage-related variables from predictive features.
+- Keeping the final test set separate from model selection.
+
+Spatial generalization is treated cautiously because the available sensor-location metadata does not establish reliable stable sensor identities or zones.
+
+## 7. Repository Structure
+
+```text
+Precision-Agriculture-Monitoring-using-ML-Model/
+│
+├── config/
+│   └── Experiment and pipeline configurations
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── docs/
+│   ├── requirements/
+│   └── previous/
+│
+├── manual_checks/
+│
+├── models/
+│
+├── notebooks/
+│
+├── presentation/
+│   ├── build_slides.js
+│   ├── apply_theme.js
+│   ├── GroupXX_Presentation.pptx
+│   └── GroupXX_Presentation.pdf
+│
+├── report/
+│   └── GroupXX_Report.pdf
+│
+├── reports/
+│   ├── final/
+│   ├── eda_analysis.md
+│   ├── methodology_decisions.md
+│   ├── ml_experiments.md
+│   ├── phase1_methodology.md
+│   ├── pipeline_documentation.md
+│   ├── previous_work_audit.md
+│   ├── requirements_matrix.md
+│   └── spatial_group_decision.md
+│
+├── results/
+│   ├── figures/
+│   ├── ml_cache/
+│   ├── predictions/
+│   └── tables/
+│
+├── splits/
+│
+├── src/
+│   ├── run_phase1_audit.py
+│   ├── run_phase2.py
+│   ├── run_phase3.py
+│   ├── make_splits.py
+│   ├── ml_models.py
+│   ├── ml_run.py
+│   ├── ml_test.py
+│   └── ml_report.py
+│
+├── tests/
+│
+├── .gitignore
+├── README.md
+├── requirements.txt
+└── requirements-notebooks.txt
 ```
-precision_agriculture\data\raw\precision_agriculture_dataset.csv
+
+*Some generated files and optional artifacts are omitted from this overview.*
+
+## 8. Technologies
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| NumPy | Numerical computation |
+| Pandas | Data manipulation |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Scikit-learn | Preprocessing, validation, and machine learning |
+| LightGBM | Gradient boosting |
+| Imbalanced-learn | Class imbalance handling |
+| Joblib | Experiment caching and model persistence |
+| Jupyter Notebook | Interactive analysis |
+| Pytest | Automated testing |
+| Node.js | Presentation generation |
+
+## 9. Installation
+
+### Requirements
+
+- Python 3.13 (64-bit recommended).
+- Git.
+- Windows 10/11 or a compatible Python environment.
+- Node.js LTS (only if rebuilding the presentation).
+
+### Clone the repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd Precision-Agriculture-Monitoring-using-ML-Model
 ```
 
-Do not open and re-save it in Excel. The scripts check its SHA-256 (`f7129d10677bdce18b177529f482f497e1f37732800eb32ab2415083528beba2`, 15,000 rows x 32 columns) and stop if it is different. To check it yourself:
+### Create a virtual environment
 
-```
-certutil -hashfile data\raw\precision_agriculture_dataset.csv SHA256
-```
-
-## 3. Create and activate a virtual environment
-
-```
+```bash
 py -3.13 -m venv .venv
-.venv\Scripts\activate
 ```
 
-(PowerShell: `.venv\Scripts\Activate.ps1`. If PowerShell says scripts are disabled, run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or simply use `cmd`.)
-The prompt now starts with `(.venv)`. Repeat the `activate` line every time you open a new terminal.
+Activate it in PowerShell:
 
-## 4. Install the requirements
-
+```powershell
+.venv\Scripts\Activate.ps1
 ```
+
+### Install dependencies
+
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-To use the notebooks also run:
+For notebook support:
 
-```
+```bash
 pip install -r requirements-notebooks.txt
 python -m ipykernel install --user --name python3
 ```
 
-Tell Python to read and write text files as UTF-8 (avoids Windows encoding errors). Run this in every new terminal, or set it once with `setx PYTHONUTF8 1` and reopen the terminal:
+For Windows UTF-8 compatibility:
 
-```
-set PYTHONUTF8=1
-```
-
-(PowerShell: `$env:PYTHONUTF8 = "1"`.)
-
-## 5. Execution order (scripts)
-
-Run in this order, from the project root, with the environment active. Each step needs the previous ones.
-
-| Step | Command | What it does | Time |
-|---|---|---|---|
-| 1 | `python src/run_phase1_audit.py` | audit of the raw file, target feasibility, split preview, proxy and leakage evidence | minutes |
-| 2 | `python src/run_phase2.py` | cleaning, targets T1/T2, temporal features, Exploratory CSVs, 52 validation checks | minutes |
-| 3 | `python src/run_phase3.py` | general, temporal and spatial EDA (figures and tables) | minutes |
-| 4 | `python src/make_splits.py` | all split files in `splits/` | seconds |
-| 5 | `python src/ml_run.py 2` | all validation experiments (the number is the CPU cores used). **Resumable**: if you stop it, run the same command again | about 2 hours on 2 cores |
-| 6 | `python src/ml_test.py` | freezes the model selection, then scores the chronological test **once** | minutes |
-| 7 | `python src/ml_report.py` | comparison tables, course CSV files, figures | minutes |
-| 8 | `python -m pytest -q -p no:cacheprovider tests` | automatic tests | minutes |
-
-Optional: `python src/validate.py` repeats the validation checks of step 2 on its own.
-
-### Report and slides (optional; already built in this ZIP)
-
-The finished files are `reports/final/GroupXX_Report.pdf`, `presentation/GroupXX_Presentation.pptx` and `presentation/GroupXX_Presentation.pdf`. Rebuilding them is only needed if your results change:
-
-```
-python reports/final/report_data.py
-python reports/final/build_report.py
-npm install
-node presentation/build_slides.js presentation/apply_theme.js
-python reports/final/verify_consistency.py
+```powershell
+$env:PYTHONUTF8 = "1"
 ```
 
-Notes: `build_report.py` reads the font files `/usr/share/fonts/truetype/liberation/LiberationSerif-*.ttf` (a Linux path), so on Windows it fails unless you edit that path in line 42 of the script to your copy of the Liberation Serif fonts. `npm install` uses `package.json` (installs `pptxgenjs`). `verify_consistency.py` compares the PDF and slides with the saved result files.
+## 10. Running the Project
 
-## 6. Execution order (notebooks)
+Run the pipeline from the repository root, in the following order.
 
-The notebooks call the same functions as the scripts, show the tables and figures, and contain checks. Start Jupyter from the project root and open the `notebooks` folder:
+### Step 1 — Dataset Audit
 
+```bash
+python src/run_phase1_audit.py
 ```
+
+Checks dataset integrity, data quality, target feasibility, and potential leakage.
+
+### Step 2 — Preprocessing and Feature Engineering
+
+```bash
+python src/run_phase2.py
+```
+
+Performs preprocessing, target construction, temporal feature engineering, and validation.
+
+### Step 3 — Exploratory Data Analysis
+
+```bash
+python src/run_phase3.py
+```
+
+Generates exploratory tables, statistical analyses, and visualizations.
+
+### Step 4 — Generate Data Splits
+
+```bash
+python src/make_splits.py
+```
+
+Creates development, gap, test, and cross-validation split files.
+
+### Step 5 — Run Machine Learning Experiments
+
+```bash
+python src/ml_run.py 2
+```
+
+Runs the configured validation experiments using two CPU workers.
+
+The experiment runner is resumable: completed experiment units are cached and skipped when the command is run again.
+
+**Note:** This is a computationally intensive step. It should only be considered complete when the configured experiment grid has finished successfully.
+
+### Step 6 — Evaluate on the Chronological Test Set
+
+```bash
+python src/ml_test.py
+```
+
+Freezes model selection and evaluates the selected models on the held-out chronological test set.
+
+Run this only after the required validation experiments are complete.
+
+### Step 7 — Generate ML Reports
+
+```bash
+python src/ml_report.py
+```
+
+Generates model comparison tables, experiment summaries, and reporting outputs.
+
+Run this after the required testing and experiment outputs are available.
+
+### Step 8 — Run Automated Tests
+
+```bash
+python -m pytest -q -p no:cacheprovider tests
+```
+
+Runs the project's automated test suite.
+
+## 11. Notebooks
+
+The `notebooks/` directory contains interactive notebooks covering the main stages of the project.
+
+| Notebook | Topic |
+|---|---|
+| `01_dataset_audit.ipynb` | Dataset audit |
+| `02_cleaning.ipynb` | Data cleaning |
+| `03_targets.ipynb` | Target construction |
+| `04_temporal_features.ipynb` | Temporal feature engineering |
+| `05_exploratory_tables_and_validation.ipynb` | Exploratory tables and validation |
+| `06_eda_general.ipynb` | General EDA |
+| `07_eda_temporal.ipynb` | Temporal EDA |
+| `08_eda_spatial.ipynb` | Spatial EDA |
+| `09_ml_experiments.ipynb` | Machine learning experiments |
+
+Start Jupyter using:
+
+```bash
 jupyter lab
 ```
 
-Run **top to bottom** (menu *Run > Run All Cells*), in this order:
+Notebooks should be executed in their intended order because later notebooks depend on outputs generated by earlier stages.
 
-| # | Notebook | Equivalent script | Needs |
-|---|---|---|---|
-| 1 | `01_dataset_audit.ipynb` | `src/run_phase1_audit.py` | dataset |
-| 2 | `02_cleaning.ipynb` | `src/preprocess.py` (part of `run_phase2.py`) | dataset |
-| 3 | `03_targets.ipynb` | `src/make_targets.py` | notebook 2 |
-| 4 | `04_temporal_features.ipynb` | `src/temporal_features.py` | notebook 2 |
-| 5 | `05_exploratory_tables_and_validation.ipynb` | `src/exploratory.py`, `src/validate.py` | notebooks 2-4 |
-| 6 | `06_eda_general.ipynb` | `src/eda_general.py` | notebooks 2-5 |
-| 7 | `07_eda_temporal.ipynb` | `src/eda_temporal.py` | notebooks 2-5 |
-| 8 | `08_eda_spatial.ipynb` | `src/eda_spatial.py` | notebooks 2-5 |
-| 9 | `09_ml_experiments.ipynb` | `src/make_splits.py`, `ml_run.py`, `ml_test.py`, `ml_report.py` | notebooks 2-5 |
+## 12. Generated Outputs
 
-Notebook 9 does **not** start the 2-hour training by default (`RUN_TRAINING = False`). Either run step 5 of section 5 first, or change that line to `True`.
-To run one notebook without opening Jupyter: `jupyter nbconvert --to notebook --execute --inplace notebooks/01_dataset_audit.ipynb` (change the file name for the others).
-
-## 7. Where the files are saved
-
-| Folder / file | Content | Made by |
-|---|---|---|
-| `results/tables/phase1/`, `results/figures/phase1/` | audit tables and figures, `run_info.json` | step 1 |
-| `data/processed/data_clean.csv`, `data_metadata.csv`, `cleaning_decisions.csv`, `dataset_manifest.json` | cleaned data and provenance | step 2 |
-| `data/processed/targets_T1.csv`, `targets_T2.csv`, `target_metadata.json` | future targets | step 2 |
-| `data/processed/temporal_features.csv`, `temporal_feature_manifest.json`, `feature_sets.json` | engineered features, scenario lists | step 2 |
-| `data/processed/validation_report.json` | validation checks | step 2 |
-| `results/tables/Exploratory_Data.csv` (33 columns), `Exploratory_temporal.csv` (18), `class_distribution.csv`, `data_quality_report.csv` | workflow tables | step 2 |
-| `results/figures/eda/`, `results/figures/temporal/`, `results/figures/spatial/` | EDA figures | step 3 |
-| `results/tables/eda/` | EDA tables (spatial diagnostics, lead-lag, tests ...) | step 3 |
-| `reports/spatial_group_decision.md` | spatial decision text | step 3 |
-| `splits/` | dev/gap/test index, temporal, stratified and group folds, `*_config.json`, `split_summary.json` | step 4 |
-| `results/ml_cache/` | one file per finished experiment unit | step 5 |
-| `results/tables/ml/` | `selection.json`, test metrics, fold metrics, comparison tables | steps 6-7 |
-| `models/` | selected models (joblib) | step 6 |
-| `results/results.csv`, `hyperparameters.csv`, `feature_importance.csv`, `comparisons.csv`, `experiments.csv` | course CSV schema files | step 7 |
-| `results/predictions/` | validation predictions | step 7 |
-| `results/figures/ml/` | model figures, confusion matrices | step 7 |
-| `reports/final/GroupXX_Report.pdf`, `presentation/GroupXX_Presentation.pptx` / `.pdf` | final report and slides | included |
-| `reports/*.md`, `reports/progress/` | methodology and phase reports | included |
-
-## 8. What to submit
-
-The workflow PDF asks for one folder per group (`README.md`, `requirements.txt`, report, presentation, source code, data, results). Replace `GroupXX` in the file names with your group name and add the names and pair number (placeholders `GroupXX` and `BXX` are still in the report, slides and `binome_id`). See `PROJECT_PROGRESS.md`, section "Tasks not completed".
-
-## 9. How to check that everything worked
-
-1. Step 1: `results/tables/phase1/run_info.json` contains `"matches_recorded_original": true` and `"unchanged_after_run": true`.
-2. Step 2 ends with a line like `NN checks, 0 failed` (the previous author recorded 52 checks and 0 failed on the real data; I did not verify that).
-3. `python -m pytest -q -p no:cacheprovider tests` ends with `passed`. **Skipped** tests mean that a previous step has not been run yet; failures must be fixed.
-4. `results/tables/Exploratory_Data.csv` has 33 columns and `Exploratory_temporal.csv` has 18.
-5. `splits/split_summary.json` exists and its `dataset_sha256` equals the hash in section 2.
-6. `results/tables/ml/selection.json` is older than `results/tables/ml/test_metrics.csv` (selection frozen before the test).
-7. The figure folders under `results/figures/` contain `.png` files that open.
-8. The number of experiment units printed by `ml_run.py` is 608 with the `config/experiments.json` in this ZIP (see `MISSING_FILES_REPORT.md`: the original grid had 628 units).
-
-## 10. Common errors and solutions
-
-| Message | Cause and fix |
+| Directory | Description |
 |---|---|
-| `'python' is not recognized` | Python not on PATH. Reinstall with "Add python.exe to PATH", or use `py -3.13` instead of `python`. |
-| `running scripts is disabled on this system` (PowerShell) | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, or use `cmd`. |
-| `No matching distribution found for pandas==3.0.5` (or numpy / scikit-learn) | Python is too old. Install Python 3.13 and recreate `.venv`. |
-| `Dataset not found: put it at data/raw/...` | Do step 2 (exact name and folder). |
-| `STOP: input differs from the recorded original file` / `file hash ... differs` | The CSV was edited or is another version. Use the unedited original. |
-| `ModuleNotFoundError: No module named 'config'` (or `preprocess` ...) | Run scripts from the project root as `python src/<name>.py`; in notebooks use the first cell. |
-| `UnicodeDecodeError` / `charmap codec` | `set PYTHONUTF8=1` (section 4), then run again. |
-| `FileNotFoundError: ... config\...json` | Make sure the folder `config` (three JSON files) is present. |
-| `FileNotFoundError: ... data\processed\...` / `splits\...` | A previous step has not been run. Follow section 5 in order. |
-| Tests show `s` (skipped) | The files they need are not created yet. Run the earlier steps. |
-| `ml_run.py` is slow or the window was closed | Normal (about 2 h). Run the same command again: finished units are skipped. Use a larger number than 2 only if you have more cores. |
-| Notebook 9 stops with `experiment units are missing` | Run `python src/ml_run.py 2`, or set `RUN_TRAINING = True`. |
-| `Kernel not found` / no `Python 3` kernel | `python -m ipykernel install --user --name python3`, restart Jupyter. |
-| `jupyter` is not recognized | Activate `.venv` and install `requirements-notebooks.txt`. |
-| `TTFError ... LiberationSerif` when building the report | Linux font path in `build_report.py` (section 5). Use the PDF already in `reports/final/` or edit line 42. |
-| `Cannot find module 'pptxgenjs'` | Run `npm install` in the project root (needs Node.js). |
-| `MemoryError` or very slow t-SNE | Close other programs; 8 GB RAM is advised. |
-| `PermissionError` when writing | Close Excel or any program that has the file open; avoid OneDrive folders. |
+| `data/processed/` | Cleaned data, targets, engineered features, and metadata |
+| `splits/` | Development, test, and validation split definitions |
+| `results/tables/phase1/` | Dataset audit outputs |
+| `results/tables/eda/` | Exploratory analysis tables |
+| `results/tables/phase1/` | Phase 1 analysis tables |
+| `results/figures/` | EDA and analysis visualizations |
+| `results/ml_cache/` | Cached experiment results |
+| `results/tables/ml/` | Machine learning evaluation and comparison tables |
+| `results/predictions/` | Prediction outputs |
+| `models/` | Saved trained models |
+| `report/` | Final written report |
+| `presentation/` | Project presentation |
 
-## 11. Original notes kept from the previous README
+Some directories are populated only after their corresponding workflow stages have been completed.
 
-- Python 3.13 was used. Commands and outputs: `reports/pipeline_documentation.md`. Status: `PROJECT_PROGRESS.md`.
-- Machine learning experiments (Phase 4): `python src/make_splits.py`, `python src/ml_run.py 2`, `python src/ml_test.py`, `python src/ml_report.py`. Explanation and results: `reports/ml_experiments.md`.
-- Report and presentation (Phase 5): `python reports/final/report_data.py`, `python reports/final/build_report.py` (needs Liberation Serif fonts), `node presentation/build_slides.js presentation/apply_theme.js` (needs Node with pptxgenjs), `python reports/final/verify_consistency.py`.
+## 13. Current Project Status
+
+The following summarizes the work completed and the remaining ML workflow.
+
+| Component | Status |
+|---|---|
+| Dataset audit | Completed |
+| Data preprocessing | Completed |
+| Target construction | Completed |
+| Temporal feature engineering | Completed |
+| Exploratory Data Analysis | Completed |
+| Data splitting | Completed and validated |
+| Automated tests | 58 passed, 9 skipped in the last recorded run |
+| Feature-selection implementation | Implemented and tested |
+| Supplementary feature-selection experiments | Completed |
+| Full configured ML experiment grid | Incomplete |
+| Final chronological test evaluation | Not confirmed complete |
+| Final ML comparison tables | Not confirmed complete |
+
+The automated test result is from the last recorded execution and should be reproduced before final submission.
+
+The repository distinguishes between completed preprocessing/EDA work and the remaining full ML evaluation workflow.
+
+## 14. Important Research Considerations
+
+Several limitations were identified during the analysis:
+
+- The dataset contains imbalanced target classes.
+- Environmental variables exhibit strong correlations.
+- Temporal behavior is important for prediction.
+- The longer-horizon T2 target has substantially lower usable coverage than T1.
+- Spatial metadata does not currently support reliable sensor-level generalization.
+- Prediction performance must be interpreted in light of temporal validation and potential leakage risks.
+
+These limitations are considered when interpreting experimental results and drawing conclusions.
+
+## 15. Reproducibility
+
+To support reproducibility, the project includes:
+
+- Centralized experiment configurations.
+- Fixed random seeds.
+- Saved validation split definitions.
+- Dataset integrity checks.
+- Reusable preprocessing and model pipelines.
+- Cached experiment outputs.
+- Automated tests.
+- Methodology and implementation documentation.
+
+The same validation splits are intended to be reused across model comparisons to ensure fair evaluation.
+
+## 16. Team and Deliverables
+
+**Project:** Precision Agriculture Monitoring Using Machine Learning  
+**Course:** Master 1 Mini-Project — Part 1  
+**Group:** GroupXX  
+**Binôme:** BXX
+
+Before final submission, replace the placeholders with the actual group information and verify that the report and presentation match the final experimental results.
+
+---
+
+*This repository is an academic machine learning project developed for the study of agricultural environmental monitoring and predictive modeling.*
