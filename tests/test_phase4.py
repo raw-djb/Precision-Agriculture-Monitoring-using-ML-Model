@@ -1,4 +1,3 @@
-"""Phase 4 tests: split integrity, train/test separation, selection frozen before the test, model code, output schemas."""
 import json
 
 import numpy as np
@@ -43,7 +42,7 @@ def test_temporal_folds_respect_time_and_purge(kind, suffix):
         assert not (set(tr) | set(va)) & test_ids
         v_start = t.loc[va, "timestamp"].min()
         assert t.loc[tr, "timestamp"].max() < v_start
-        assert t.loc[tr, "target_time"].max() < v_start            # purge by target time
+        assert t.loc[tr, "target_time"].max() < v_start            
         assert (t.loc[tr, "status"] == "ok").all() and (t.loc[va, "status"] == "ok").all()
 
 
@@ -85,8 +84,6 @@ def test_selection_was_frozen_before_test_scores():
     assert sel["test_evaluated_before_freeze"] is False
     assert (TAB / "selection.json").stat().st_mtime <= (TAB / "test_metrics.csv").stat().st_mtime
 
-
-# ---- model code (needs the ML packages, not the data) -----------------------------------------------
 def test_metrics_perfect_and_chance():
     M = pytest.importorskip("ml_models")
     y = np.array([0, 1, 2, 3, 4, 0, 1, 2, 3, 4])
@@ -113,10 +110,8 @@ def test_experiment_grid_is_consistent():
     assert {j[3] for j in jobs} == set(e["schemes"])
     c2 = {(j[0], j[1], j[3], j[4]) for j in jobs if j[2] == "C2_knn_impute"}
     c5 = {(j[0], j[1], j[3], j[4]) for j in jobs if j[2] == "C5_temporal"}
-    assert c2 <= c5                                               # ml_report compares C2 against C5
+    assert c2 <= c5                                            
 
-
-# ---- output schemas --------------------------------------------------------------------------------
 @pytest.mark.parametrize("name,cols", [
     ("results.csv", ["binome_id", "model_id", "model_family", "dataset_split", "cv_scheme", "cv_repetition", "cv_fold",
                      "niveau", "metric", "value", "random_state"]),
