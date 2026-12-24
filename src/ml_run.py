@@ -1,6 +1,3 @@
-"""Run every validation experiment (development rows only). Resumable: finished units are skipped.
-    python src/ml_run.py
-The final test set is NOT touched here."""
 import itertools
 import json
 import os
@@ -8,11 +5,11 @@ import sys
 import time
 for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[v] = "1"
-import joblib                                   # noqa: E402
-import numpy as np                              # noqa: E402
-import config as C                              # noqa: E402
-import ml_models as M                           # noqa: E402
-import make_splits as S                         # noqa: E402
+import joblib                                   
+import numpy as np                             
+import config as C                            
+import ml_models as M                        
+import make_splits as S                      
 
 CACHE = C.ROOT / "results" / "ml_cache"
 DATA = None
