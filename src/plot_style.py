@@ -1,4 +1,3 @@
-"""One figure style for the whole project."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -21,7 +20,7 @@ plt.rcParams.update({"figure.dpi": 100, "savefig.dpi": 150, "font.size": 9, "axe
 
 
 def label(col):
-    """Readable axis label with the unit implied by the column name."""
+   
     name = col
     for suffix in ["_mg_kg", "_ds_m", "_w_m2", "_m_s", "_c", "_pct", "_hpa", "_lux", "_deg", "_mm", "_ppm", "_dbm"]:
         if name.endswith(suffix):
