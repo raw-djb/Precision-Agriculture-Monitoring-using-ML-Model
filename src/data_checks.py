@@ -1,10 +1,9 @@
-"""Schema and quality checks. Nothing here modifies the data."""
 import csv
 import numpy as np
 import pandas as pd
 from config import TIME, SENSOR, TARGET, CLASSES, load_scenarios, expected_columns
 
-# Plausibility limits are ASSUMPTIONS: the dataset's units are not documented.
+
 RANGES = {
     "soil_moisture_pct": (0, 100), "relative_humidity_pct": (0, 100), "leaf_wetness_pct": (0, 100),
     "battery_level_pct": (0, 100), "air_temperature_c": (-40, 60), "soil_temperature_c": (-40, 70),
@@ -21,7 +20,7 @@ NON_NUMERIC = {"timestamp", "sensor_node_id", "field_zone", "crop_type", "growth
 
 
 def load_raw(path):
-    """Text copy (to inspect formats) and typed copy. row_id = 0-based file position."""
+
     text = pd.read_csv(path, dtype=str, keep_default_na=False)
     df = pd.read_csv(path)
     df.insert(0, "row_id", np.arange(len(df)))
@@ -100,7 +99,7 @@ def irrigation_report(df):
 
 
 def verify_row_id(path, df):
-    """Re-read the file line by line: line row_id+2 must hold that row."""
+
     with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.reader(f)
         header = next(reader)
