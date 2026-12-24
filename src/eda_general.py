@@ -1,4 +1,3 @@
-"""General EDA: distributions, outliers, classes, relationships, separability, sensors."""
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -91,7 +90,7 @@ def correlations(df, num):
 
 
 def fisher_ratio(x, y):
-    """Between-class variance divided by within-class variance (higher = better separated)."""
+   
     overall = x.mean()
     groups = [x[y == c] for c in np.unique(y)]
     between = sum(len(g) * (g.mean() - overall) ** 2 for g in groups)
@@ -100,7 +99,7 @@ def fisher_ratio(x, y):
 
 
 def overlap_coefficient(x, inside, bins=40):
-    """Shared area of the histograms of one class and of all other rows (1 = identical)."""
+
     edges = np.histogram_bin_edges(x, bins)
     p = np.histogram(x[inside], edges)[0] / inside.sum()
     q = np.histogram(x[~inside], edges)[0] / (~inside).sum()
@@ -111,7 +110,7 @@ def separability(df, num):
     y = df[C.TARGET].to_numpy()
     rows = [{"variable": c, "fisher_current_class": fisher_ratio(df[c].to_numpy(), y)} for c in num]
     fisher = pd.DataFrame(rows).set_index("variable")
-    # future targets: development rows only, so the final test block is not inspected
+
     for kind in ("T1", "T2"):
         t = targets(kind)
         t = t[(t.status == "ok") & development_mask(t.target_time, df)]
@@ -129,7 +128,7 @@ def separability(df, num):
     ax.legend(["current class (all rows)", "T1 next reading (development)", "T2 24 h (development)"])
     save(fig, "eda", "fisher_ratios.png")
 
-    X = StandardScaler().fit_transform(df[num])          # for pictures only
+    X = StandardScaler().fit_transform(df[num])         
     pca = PCA(random_state=C.SEED).fit(X)
     Z = pca.transform(X)[:, :2]
     ratio = pca.explained_variance_ratio_
