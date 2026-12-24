@@ -1,2 +1,0 @@
-Optional: copies of the three assignment PDFs (Updated_Precision Agriculture Monitoring mini_project.pdf, Detailled workflow Part 1 Mini project.pdf, All files_CSV.pdf).
-No script reads this folder. The PDFs were not part of the ZIP.
