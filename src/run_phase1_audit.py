@@ -1,6 +1,3 @@
-"""Run the whole Phase 1 audit.  Usage (from the project root):
-    python src/run_phase1_audit.py
-No model is trained on the class label, and the raw file is only read."""
 import argparse
 import platform
 from pathlib import Path
