@@ -1,5 +1,3 @@
-"""Exploratory_Data.csv (33 columns) and Exploratory_temporal.csv (18 columns).
-Schemas: All_files_CSV.pdf p1-2. Descriptive only, computed on all rows; never used to fit or select."""
 import warnings
 import numpy as np
 import pandas as pd
