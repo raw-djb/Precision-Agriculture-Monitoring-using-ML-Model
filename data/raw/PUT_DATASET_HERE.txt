@@ -1,7 +1,0 @@
-Place the ORIGINAL dataset here, with exactly this name:
-
-    precision_agriculture_dataset.csv
-
-Expected SHA-256: f7129d10677bdce18b177529f482f497e1f37732800eb32ab2415083528beba2  (15,000 rows x 32 columns)
-The project stops with an error if the file differs. Do not edit the file.
-This ZIP does not contain the dataset.
