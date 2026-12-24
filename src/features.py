@@ -1,4 +1,3 @@
-"""Scenario membership, leakage guards and descriptive proxy evidence (development rows only)."""
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.linear_model import LinearRegression
@@ -21,7 +20,7 @@ def check_scenarios(columns):
 
 
 def proxy_screen(dev):
-    """R^2 of rebuilding each label input from one other numeric feature."""
+
     spec = load_scenarios()
     cv = KFold(5, shuffle=True, random_state=SEED)
     rows = []
@@ -38,7 +37,6 @@ def proxy_screen(dev):
 
 
 def label_rule_check(dev):
-    """Descriptive: rule inferred by an earlier audit (report 03), natural comparators."""
     sm, rh, t = dev.soil_moisture_pct, dev.relative_humidity_pct, dev.air_temperature_c
     pred = pd.Series("Optimal", index=dev.index)
     pred[(sm > 70) | (t < 20) | (rh < 45) | (t > 32) | (rh > 80)] = "Adverse"
@@ -51,7 +49,7 @@ def label_rule_check(dev):
 
 
 def joint_reconstruction(dev):
-    """R^2 of rebuilding each label input (and ET) from several columns together."""
+
     spec = load_scenarios()
     cv = KFold(5, shuffle=True, random_state=SEED)
     jobs = []
