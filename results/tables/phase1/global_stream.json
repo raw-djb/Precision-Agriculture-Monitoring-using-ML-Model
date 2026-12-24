@@ -1,0 +1,9 @@
+{
+  "distinct_timestamps": 15000,
+  "interval_minutes_counts": {
+    "30.0": 14999
+  },
+  "expected_30min_slots": 15000,
+  "missing_30min_slots": 0,
+  "off_grid_timestamps": 0
+}

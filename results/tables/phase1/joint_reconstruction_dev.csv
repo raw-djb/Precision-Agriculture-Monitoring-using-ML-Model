@@ -1,0 +1,15 @@
+rebuilt_column,from,estimator,r2
+soil_moisture_pct,numeric features of B,linear,0.026456401711679157
+soil_moisture_pct,numeric features of B,boosting,-0.009234267105697613
+soil_moisture_pct,numeric features of B_noP,linear,0.02679429238269515
+soil_moisture_pct,numeric features of B_noP,boosting,-0.007410663524110328
+relative_humidity_pct,numeric features of B,linear,0.8872405213723542
+relative_humidity_pct,numeric features of B,boosting,0.8585808353580642
+relative_humidity_pct,numeric features of B_noP,linear,0.4679678516651947
+relative_humidity_pct,numeric features of B_noP,boosting,0.45334779651055096
+air_temperature_c,numeric features of B,linear,0.9709032566657039
+air_temperature_c,numeric features of B,boosting,0.9648943972440553
+air_temperature_c,numeric features of B_noP,linear,0.28267179386644664
+air_temperature_c,numeric features of B_noP,boosting,0.2642718796862839
+evapotranspiration_mm,"solar, air temp, humidity, wind",linear,0.9999953174795934
+evapotranspiration_mm,"solar, air temp, humidity, wind",boosting,0.9995468596214874

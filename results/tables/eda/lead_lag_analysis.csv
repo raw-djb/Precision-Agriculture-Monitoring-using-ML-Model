@@ -1,0 +1,251 @@
+predictor,response,lag_steps,lag_hours,correlation,correlation_hour_removed,future_directed,selected_lag,interpretation
+solar_radiation_w_m2,air_temperature_c,-12,-6.0,0.003838830472180619,0.006269731134334028,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,-11,-5.5,0.10875227216454578,4.603743147148345e-05,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,-10,-5.0,0.2160493553917729,0.019696040129438652,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,-9,-4.5,0.3127282912982006,-0.0003920062402630055,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,-8,-4.0,0.4099149344338331,-0.007585543940267913,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,-7,-3.5,0.4957139340888881,0.0036516252650949346,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,-6,-3.0,0.5796781265212256,-0.00043474224340336024,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,-5,-2.5,0.6440196222524073,-0.006646716881355951,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,-4,-2.0,0.7096506477217096,0.006232288808836993,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,-3,-1.5,0.7506685211909601,0.005829994947415275,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,-2,-1.0,0.7901316235464478,-0.00478997874629831,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,-1,-0.5,0.8046921900022296,-0.005488137273685692,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,air_temperature_c,0,0.0,0.819012389761511,0.0042958222152916945,False,True,strongest past-or-present lag for this pair (descriptive)
+solar_radiation_w_m2,air_temperature_c,1,0.5,0.8055371961814058,-0.001045373342614051,False,False,past or present lag
+solar_radiation_w_m2,air_temperature_c,2,1.0,0.7905515343183794,-0.005027734893278872,False,False,past or present lag
+solar_radiation_w_m2,air_temperature_c,3,1.5,0.7496049681439726,-0.014413093029613095,False,False,past or present lag
+solar_radiation_w_m2,air_temperature_c,4,2.0,0.7102448246087137,0.007066375099544249,False,False,past or present lag
+solar_radiation_w_m2,air_temperature_c,5,2.5,0.6438458310743117,-0.014248371950970966,False,False,past or present lag
+solar_radiation_w_m2,air_temperature_c,6,3.0,0.5785979208043504,-0.00905912949373882,False,False,past or present lag
+solar_radiation_w_m2,air_temperature_c,7,3.5,0.4957516543909086,0.005242472327208786,False,False,past or present lag
+solar_radiation_w_m2,air_temperature_c,8,4.0,0.4108624209189392,0.009898850635434787,False,False,past or present lag
+solar_radiation_w_m2,air_temperature_c,9,4.5,0.31191710888149754,0.0028326437991564473,False,False,past or present lag
+solar_radiation_w_m2,air_temperature_c,10,5.0,0.21293761265933375,0.005484716494030061,False,False,past or present lag
+solar_radiation_w_m2,air_temperature_c,11,5.5,0.10833065609340627,0.022163111064287398,False,False,past or present lag
+solar_radiation_w_m2,air_temperature_c,12,6.0,8.291388327218013e-05,0.002174092692234113,False,False,negligible correlation (|r| < 0.05)
+solar_radiation_w_m2,soil_temperature_c,-12,-6.0,0.004221064267406123,0.004448515367241,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,-11,-5.5,0.1051655720094981,0.00543873068235944,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,-10,-5.0,0.20780206331487477,0.015235054374158839,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,-9,-4.5,0.3006693411117007,0.000454045905622324,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,-8,-4.0,0.3941132167950816,-0.00982144443767115,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,-7,-3.5,0.47669376866024527,-0.0009837716186168496,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,-6,-3.0,0.5578724055624098,8.31610719120306e-05,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,-5,-2.5,0.620099952094625,-0.004350611604378367,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,-4,-2.0,0.6831076720634541,0.003553783591452274,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,-3,-1.5,0.722255360595797,-0.0002562830205874792,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,-2,-1.0,0.7606990237041238,-0.009207421883799683,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,-1,-0.5,0.776357262045149,0.004791839901840739,True,False,uses a future value of the predictor: never a feature
+solar_radiation_w_m2,soil_temperature_c,0,0.0,0.7893513983456442,0.0037657326707563037,False,True,strongest past-or-present lag for this pair (descriptive)
+solar_radiation_w_m2,soil_temperature_c,1,0.5,0.7752782261191697,-0.008193681341992996,False,False,past or present lag
+solar_radiation_w_m2,soil_temperature_c,2,1.0,0.7615466303044561,-0.0046552851415701734,False,False,past or present lag
+solar_radiation_w_m2,soil_temperature_c,3,1.5,0.721070214024084,-0.019588746116173485,False,False,past or present lag
+solar_radiation_w_m2,soil_temperature_c,4,2.0,0.6832487761276247,-0.0012527671940598375,False,False,past or present lag
+solar_radiation_w_m2,soil_temperature_c,5,2.5,0.6189143826658212,-0.020653619501485667,False,False,past or present lag
+solar_radiation_w_m2,soil_temperature_c,6,3.0,0.5578108114221881,0.0005216351634789593,False,False,past or present lag
+solar_radiation_w_m2,soil_temperature_c,7,3.5,0.4775872372649919,0.010240724031793814,False,False,past or present lag
+solar_radiation_w_m2,soil_temperature_c,8,4.0,0.39402829907836456,-0.0029988553457478834,False,False,past or present lag
+solar_radiation_w_m2,soil_temperature_c,9,4.5,0.30013228365798633,0.004257289244245551,False,False,past or present lag
+solar_radiation_w_m2,soil_temperature_c,10,5.0,0.20559659188562862,0.013928051062860752,False,False,past or present lag
+solar_radiation_w_m2,soil_temperature_c,11,5.5,0.10331061969717217,0.014425337580894156,False,False,past or present lag
+solar_radiation_w_m2,soil_temperature_c,12,6.0,-0.0015499227187040349,-0.008849285990597961,False,False,negligible correlation (|r| < 0.05)
+air_temperature_c,soil_temperature_c,-12,-6.0,0.0011556179083553478,0.005922549108904428,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,-11,-5.5,0.10658053937478157,0.001975138419892416,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,-10,-5.0,0.21140531172797214,-0.0037143812000057,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,-9,-4.5,0.3097369375478527,-0.008369507038023995,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,-8,-4.0,0.4083471235120099,-0.007658061005462622,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,-7,-3.5,0.4941405084186321,-0.0061586249209235385,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,-6,-3.0,0.5792366912873299,-0.001373181150957297,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,-5,-2.5,0.648608950803133,0.01869692946891231,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,-4,-2.0,0.709644477416299,0.0010381255063494437,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,-3,-1.5,0.7489170054519673,-0.014576445991708695,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,-2,-1.0,0.7908797929972488,-0.0022978747747511514,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,-1,-0.5,0.8065773494945382,0.0019572103380438664,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,soil_temperature_c,0,0.0,0.9614300025048691,0.801392290112776,False,True,strongest past-or-present lag for this pair (descriptive)
+air_temperature_c,soil_temperature_c,1,0.5,0.8063404086167683,0.0012765198396217617,False,False,past or present lag
+air_temperature_c,soil_temperature_c,2,1.0,0.7905113173795741,-0.0017854659100189397,False,False,past or present lag
+air_temperature_c,soil_temperature_c,3,1.5,0.7480635513945912,-0.016806760953612342,False,False,past or present lag
+air_temperature_c,soil_temperature_c,4,2.0,0.7087137398304404,-0.001347745854790742,False,False,past or present lag
+air_temperature_c,soil_temperature_c,5,2.5,0.6461801474419917,0.008129056739243214,False,False,past or present lag
+air_temperature_c,soil_temperature_c,6,3.0,0.5787126314418081,0.0006994746429292993,False,False,past or present lag
+air_temperature_c,soil_temperature_c,7,3.5,0.49605512867343793,0.009208373865337226,False,False,past or present lag
+air_temperature_c,soil_temperature_c,8,4.0,0.4087145823336861,0.0001941825819508485,False,False,past or present lag
+air_temperature_c,soil_temperature_c,9,4.5,0.307092399599195,-0.017479753542040007,False,False,past or present lag
+air_temperature_c,soil_temperature_c,10,5.0,0.20970201790227286,-0.007220446361794139,False,False,past or present lag
+air_temperature_c,soil_temperature_c,11,5.5,0.10492703983059873,-0.0016261591424861174,False,False,past or present lag
+air_temperature_c,soil_temperature_c,12,6.0,-0.0015644911473095596,-0.0026937802674229217,False,False,negligible correlation (|r| < 0.05)
+air_temperature_c,relative_humidity_pct,-12,-6.0,-0.00039181219168358335,-0.011308803885235832,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,-11,-5.5,-0.10005949629448783,-0.007756578885907242,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,-10,-5.0,-0.19449238829929782,0.010514842751048968,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,-9,-4.5,-0.2914435469295116,-0.004607195287957631,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,-8,-4.0,-0.3787592412767692,0.016861895567311207,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,-7,-3.5,-0.46298950957764984,0.0008711215024090533,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,-6,-3.0,-0.5426914734690377,-0.005478457401757034,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,-5,-2.5,-0.6035859028653382,0.0027609680670747957,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,-4,-2.0,-0.6644054688443225,-0.000632674039568584,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,-3,-1.5,-0.7037808004355752,0.00016387213179307986,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,-2,-1.0,-0.7384941332043052,0.01334096390319928,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,-1,-0.5,-0.7569137342199279,-0.006261601593245764,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,relative_humidity_pct,0,0.0,-0.7661822897257444,0.007375504384650623,False,True,strongest past-or-present lag for this pair (descriptive)
+air_temperature_c,relative_humidity_pct,1,0.5,-0.7600117164007033,-0.019298041393638995,False,False,past or present lag
+air_temperature_c,relative_humidity_pct,2,1.0,-0.7458169438612045,-0.017330718714091413,False,False,past or present lag
+air_temperature_c,relative_humidity_pct,3,1.5,-0.7031999698838347,0.006508487203890353,False,False,past or present lag
+air_temperature_c,relative_humidity_pct,4,2.0,-0.6653091653100348,0.002110075965028266,False,False,past or present lag
+air_temperature_c,relative_humidity_pct,5,2.5,-0.60691742144018,-0.007836791614664065,False,False,past or present lag
+air_temperature_c,relative_humidity_pct,6,3.0,-0.545413569059849,-0.0064403281710406456,False,False,past or present lag
+air_temperature_c,relative_humidity_pct,7,3.5,-0.4607972948378173,0.018392509754873995,False,False,past or present lag
+air_temperature_c,relative_humidity_pct,8,4.0,-0.3812858416555327,0.017712460504677285,False,False,past or present lag
+air_temperature_c,relative_humidity_pct,9,4.5,-0.2930628109792225,-0.003900468626325551,False,False,past or present lag
+air_temperature_c,relative_humidity_pct,10,5.0,-0.19797779553718287,0.009990799444085452,False,False,past or present lag
+air_temperature_c,relative_humidity_pct,11,5.5,-0.10099019740026975,-0.003967991262858981,False,False,past or present lag
+air_temperature_c,relative_humidity_pct,12,6.0,-0.002630254452940702,-0.0060872481772216965,False,False,negligible correlation (|r| < 0.05)
+relative_humidity_pct,leaf_wetness_pct,-12,-6.0,5.927424240468934e-05,0.0071856333702320415,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,-11,-5.5,0.0587029082220313,0.008241020409398479,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,-10,-5.0,0.10820763167226488,-0.007822590028124677,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,-9,-4.5,0.15980576927048115,-0.014864044238824814,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,-8,-4.0,0.2208523850382004,0.002533017481607868,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,-7,-3.5,0.2656370234026754,-0.003113821950686469,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,-6,-3.0,0.31158378588541696,-0.002915263403667002,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,-5,-2.5,0.34975720091623447,0.0014137408685503858,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,-4,-2.0,0.383836390931438,-0.0011328690402761887,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,-3,-1.5,0.41008445990463366,0.00536099923716158,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,-2,-1.0,0.4268771187064748,-0.005465599279029158,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,-1,-0.5,0.4333690131178199,-0.01105576456786561,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,leaf_wetness_pct,0,0.0,0.6373150600294611,0.40998767525663304,False,True,strongest past-or-present lag for this pair (descriptive)
+relative_humidity_pct,leaf_wetness_pct,1,0.5,0.4426385064304887,0.00833217147364234,False,False,past or present lag
+relative_humidity_pct,leaf_wetness_pct,2,1.0,0.4293427898490546,-0.0035522840035522745,False,False,past or present lag
+relative_humidity_pct,leaf_wetness_pct,3,1.5,0.41397353013980304,0.008322329805092244,False,False,past or present lag
+relative_humidity_pct,leaf_wetness_pct,4,2.0,0.38727616768131334,8.374333826371915e-05,False,False,past or present lag
+relative_humidity_pct,leaf_wetness_pct,5,2.5,0.3522191743635039,-0.0016517536267785396,False,False,past or present lag
+relative_humidity_pct,leaf_wetness_pct,6,3.0,0.3216482371137433,0.009535346627779167,False,False,past or present lag
+relative_humidity_pct,leaf_wetness_pct,7,3.5,0.2697667728005045,-0.003753128705624886,False,False,past or present lag
+relative_humidity_pct,leaf_wetness_pct,8,4.0,0.23006413914819834,0.010044673463343742,False,False,past or present lag
+relative_humidity_pct,leaf_wetness_pct,9,4.5,0.16905750254169444,-0.0054862964615785366,False,False,past or present lag
+relative_humidity_pct,leaf_wetness_pct,10,5.0,0.11417271507233231,-0.009118587567643319,False,False,past or present lag
+relative_humidity_pct,leaf_wetness_pct,11,5.5,0.05655665707242531,-0.008232486122569889,False,False,past or present lag
+relative_humidity_pct,leaf_wetness_pct,12,6.0,0.0015255493215385405,-0.0024582890900252735,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,-12,-6.0,-0.00911783823689759,-0.008681927984404793,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,-11,-5.5,-0.002168762263969483,-0.0029148352136096063,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,-10,-5.0,0.013430647362840773,0.013217658703566565,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,-9,-4.5,-0.0016216700326049497,-0.0014755823798753298,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,-8,-4.0,0.001620706120222395,0.0014656818544454598,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,-7,-3.5,0.0010523244002652444,0.0011899086990392474,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,-6,-3.0,-0.006977030617211488,-0.006581024785555979,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,-5,-2.5,0.0005884010538185573,0.0008217833667469478,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,-4,-2.0,-0.0011351363819365316,-0.00027776015298740925,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,-3,-1.5,-0.0032287492427151457,-0.0040140922692259995,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,-2,-1.0,-0.010138762822925864,-0.0102951863304883,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,-1,-0.5,0.00353857537093192,0.003490579876650956,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,soil_moisture_pct,0,0.0,0.16762118796891945,0.16709810299370034,False,True,strongest past-or-present lag for this pair (descriptive)
+rainfall_mm,soil_moisture_pct,1,0.5,-0.0020503564536933634,-0.001859381080036957,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,2,1.0,-0.005491707467866242,-0.00475154100652152,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,3,1.5,-0.0053799347054015855,-0.005489641682619283,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,4,2.0,-0.0028466848888618274,-0.0019657334660195033,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,5,2.5,0.011139896960691759,0.011203945056791523,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,6,3.0,0.013070790611695974,0.012200172938361328,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,7,3.5,0.008936270818500966,0.009258755681010374,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,8,4.0,-0.003355143120906191,-0.0032752364400759812,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,9,4.5,0.0004077423720843228,0.00035724657189790206,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,10,5.0,-0.003713488437421217,-0.003553641517674009,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,11,5.5,-0.01881494776654285,-0.018500249035281646,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,soil_moisture_pct,12,6.0,-0.013153652807266993,-0.013247596648110958,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,-12,-6.0,-0.006638908250518739,-0.0037090667813096567,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,-11,-5.5,-0.0076851265221460005,-0.004751810010534861,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,-10,-5.0,-0.004922637851424183,0.0005301227950399785,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,-9,-4.5,-0.011863418802902563,-0.009792818382933142,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,-8,-4.0,-0.00046698311145522723,0.010829506431361113,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,-7,-3.5,-0.01290969808230164,-0.011752550084887934,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,-6,-3.0,-0.00035937798996033417,0.011238985240643786,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,-5,-2.5,-0.001978794073476873,0.007599157522819112,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,-4,-2.0,-0.0047886504758460685,0.0032085337497056643,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,-3,-1.5,-0.0031569116171144044,0.005351450963111868,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,-2,-1.0,-0.006782664094149418,-0.0013520472562700459,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,-1,-0.5,2.0224626017185998e-05,0.009331811554941657,True,False,uses a future value of the predictor: never a feature
+rainfall_mm,relative_humidity_pct,0,0.0,-0.005173396766655446,0.0006491161353784984,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,1,0.5,0.0037274117226521537,0.013241210747390984,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,2,1.0,-0.0014969662836905068,0.0044528689214966615,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,3,1.5,-0.0022861436397438196,-3.094968683740391e-05,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,4,2.0,-0.004238385198475007,-0.0038109336775351225,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,5,2.5,-0.0023357278073555593,-0.0023043254367752244,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,6,3.0,0.0006049659648510103,0.0017617348654805577,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,7,3.5,0.004711376435592934,0.006592821372222818,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,8,4.0,-1.8231095115474723e-05,-0.0018336680989719458,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,9,4.5,-0.0058446422789099756,-0.015949626683984978,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,10,5.0,0.003238846680899066,0.001074909792803888,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,11,5.5,0.005193052288357621,0.0024065805615468092,False,False,negligible correlation (|r| < 0.05)
+rainfall_mm,relative_humidity_pct,12,6.0,0.006016949120161846,0.00331342361196638,False,True,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,-12,-6.0,-0.0062058292986310526,-0.006780677590044048,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,-11,-5.5,-0.0009058808275860265,-0.0013037458382005776,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,-10,-5.0,0.002265700106838069,0.0025439132219345455,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,-9,-4.5,0.0024362813473487836,0.0024174914526961886,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,-8,-4.0,-0.0002560673369156798,-0.0004787439323576576,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,-7,-3.5,-0.0007116425555011185,-0.0005747819565441138,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,-6,-3.0,-0.004479022712488654,-0.004444017979260094,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,-5,-2.5,-0.008440026905695553,-0.008649094538078352,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,-4,-2.0,0.011906419319300997,0.0120391051621814,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,-3,-1.5,0.0012501840720502643,0.0010448154087723618,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,-2,-1.0,-0.008268924082440786,-0.008486048370558467,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,-1,-0.5,-0.005097514100376496,-0.004745267364011664,True,False,uses a future value of the predictor: never a feature
+soil_moisture_pct,class=Dry_Stress,0,0.0,-0.7266952729056245,-0.7268182346986868,False,True,strongest past-or-present lag for this pair (descriptive)
+soil_moisture_pct,class=Dry_Stress,1,0.5,-0.0011998255852001395,-0.0016301314338916532,False,False,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,2,1.0,-0.0029357371307587397,-0.0029057206004013576,False,False,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,3,1.5,-0.010661764634125472,-0.010473730847686337,False,False,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,4,2.0,-0.0026382855662150993,-0.0027473596852288402,False,False,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,5,2.5,-0.017036308344011476,-0.01725724021573629,False,False,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,6,3.0,0.0015289783244851244,0.0019157258154174292,False,False,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,7,3.5,0.0026860505937833542,0.002419454118074457,False,False,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,8,4.0,-0.006274265070611795,-0.006496393612890938,False,False,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,9,4.5,0.010478344984248187,0.01129365454254376,False,False,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,10,5.0,0.005399838339735794,0.005032328506067581,False,False,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,11,5.5,-0.010786433824729305,-0.011126012704257521,False,False,negligible correlation (|r| < 0.05)
+soil_moisture_pct,class=Dry_Stress,12,6.0,0.008814802552113095,0.008485958831486748,False,False,negligible correlation (|r| < 0.05)
+relative_humidity_pct,class=High_Humidity,-12,-6.0,0.0022080967631666996,0.0036420114675731483,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,-11,-5.5,0.03308411572277345,-0.007000199339395412,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,-10,-5.0,0.07109009701075057,-0.0014441880802153442,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,-9,-4.5,0.10152139485543046,-0.007963050796926247,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,-8,-4.0,0.14030395338351714,0.003184659204872193,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,-7,-3.5,0.16398888918793286,-0.00798773988311275,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,-6,-3.0,0.19907024966760692,0.005236918362212377,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,-5,-2.5,0.20933768220076712,-0.019618819751423433,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,-4,-2.0,0.24303428933231563,0.0039028662875348875,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,-3,-1.5,0.2518562555743675,-0.006566103247550014,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,-2,-1.0,0.2659021980743588,-0.005807760800580596,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,-1,-0.5,0.27348243418906437,-0.0009564249682070518,True,False,uses a future value of the predictor: never a feature
+relative_humidity_pct,class=High_Humidity,0,0.0,0.4707807414798741,0.37740019554482634,False,True,strongest past-or-present lag for this pair (descriptive)
+relative_humidity_pct,class=High_Humidity,1,0.5,0.2796122598629656,0.011967687707378799,False,False,past or present lag
+relative_humidity_pct,class=High_Humidity,2,1.0,0.2721024057332948,0.007969732874007688,False,False,past or present lag
+relative_humidity_pct,class=High_Humidity,3,1.5,0.25235365884991395,-0.005085165169279149,False,False,past or present lag
+relative_humidity_pct,class=High_Humidity,4,2.0,0.24428602402915953,0.008030635481664687,False,False,past or present lag
+relative_humidity_pct,class=High_Humidity,5,2.5,0.21515849988903438,-0.006696842538003779,False,False,past or present lag
+relative_humidity_pct,class=High_Humidity,6,3.0,0.1947806620003407,-0.0013762504078250787,False,False,past or present lag
+relative_humidity_pct,class=High_Humidity,7,3.5,0.17293246189616432,0.011467995029882367,False,False,past or present lag
+relative_humidity_pct,class=High_Humidity,8,4.0,0.13669917160923717,-0.0010076151783281798,False,False,past or present lag
+relative_humidity_pct,class=High_Humidity,9,4.5,0.11088568172734414,0.01332723294975317,False,False,past or present lag
+relative_humidity_pct,class=High_Humidity,10,5.0,0.0742137356108674,0.007151318938572063,False,False,past or present lag
+relative_humidity_pct,class=High_Humidity,11,5.5,0.038203807247353984,0.008042133451278162,False,False,negligible correlation (|r| < 0.05)
+relative_humidity_pct,class=High_Humidity,12,6.0,-0.007373174282088551,-0.011420580135289505,False,False,negligible correlation (|r| < 0.05)
+air_temperature_c,class=Heat_Stress,-12,-6.0,0.0006130388381783103,0.0016772076015542422,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,-11,-5.5,0.030957756889671624,-0.0018695528598819233,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,-10,-5.0,0.05988576798719962,-0.009780377651292778,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,-9,-4.5,0.09517903123311192,0.007296408254857,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,-8,-4.0,0.12209288047649616,0.001122918379291744,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,-7,-3.5,0.14409287825781394,-0.007603831015855659,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,-6,-3.0,0.17592363056662402,0.011388395977685655,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,-5,-2.5,0.18997198272895108,-0.0024492598835553054,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,-4,-2.0,0.2059914103357859,-0.011188944884877646,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,-3,-1.5,0.2236854738676555,0.005044724980316559,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,-2,-1.0,0.22991474507592993,-0.011820768513241972,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,-1,-0.5,0.23993843143589996,0.006072046844514022,True,False,uses a future value of the predictor: never a feature
+air_temperature_c,class=Heat_Stress,0,0.0,0.3515442639385134,0.30241506274786845,False,True,strongest past-or-present lag for this pair (descriptive)
+air_temperature_c,class=Heat_Stress,1,0.5,0.23653963361516875,-0.003282618534592837,False,False,past or present lag
+air_temperature_c,class=Heat_Stress,2,1.0,0.23350153250424066,-0.0007737508246143539,False,False,past or present lag
+air_temperature_c,class=Heat_Stress,3,1.5,0.2217478353819656,0.0012998093744795072,False,False,past or present lag
+air_temperature_c,class=Heat_Stress,4,2.0,0.2103794130391229,0.0018430302973127734,False,False,past or present lag
+air_temperature_c,class=Heat_Stress,5,2.5,0.1927605065640446,0.007183029893206104,False,False,past or present lag
+air_temperature_c,class=Heat_Stress,6,3.0,0.16745137837142834,-0.012012353098148135,False,False,past or present lag
+air_temperature_c,class=Heat_Stress,7,3.5,0.15114099621632773,0.013413651944869164,False,False,past or present lag
+air_temperature_c,class=Heat_Stress,8,4.0,0.11403550999315097,-0.02150225361803827,False,False,past or present lag
+air_temperature_c,class=Heat_Stress,9,4.5,0.0964707033609869,0.011865663648950706,False,False,past or present lag
+air_temperature_c,class=Heat_Stress,10,5.0,0.0645595831851838,0.0027254312493512293,False,False,past or present lag
+air_temperature_c,class=Heat_Stress,11,5.5,0.0346407752536475,0.006481520210451092,False,False,negligible correlation (|r| < 0.05)
+air_temperature_c,class=Heat_Stress,12,6.0,-0.00036241020046468025,-0.003374490396384482,False,False,negligible correlation (|r| < 0.05)

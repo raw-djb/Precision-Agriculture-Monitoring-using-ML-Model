@@ -1,0 +1,290 @@
+{
+  "input_sha256": "f7129d10677bdce18b177529f482f497e1f37732800eb32ab2415083528beba2",
+  "targets": {
+    "T1": {
+      "n_ok": 14970,
+      "coverage": 0.998,
+      "median_horizon_h": 10.5,
+      "status_counts": {
+        "ok": 14970,
+        "no_later_reading": 30
+      },
+      "persistence_dev": {
+        "n": 11948,
+        "agreement": 0.3022263140274523,
+        "expected_if_independent": 0.2956571014290359,
+        "majority_share": 0.42835621024439235
+      },
+      "design_preview": {
+        "gap_start": "2024-09-06 00:00:00",
+        "test_start": "2024-09-07 00:00:00",
+        "n_dev_rows": 11952,
+        "n_dev_supervised": 11948,
+        "n_dev_purged": 4,
+        "n_test_supervised": 2970,
+        "test_classes": {
+          "Optimal": 1232,
+          "Dry_Stress": 727,
+          "Adverse": 673,
+          "High_Humidity": 214,
+          "Heat_Stress": 124
+        },
+        "temporal_folds": [
+          {
+            "fold": 1,
+            "validation_start": "2024-02-11 12:00:00",
+            "validation_end": "2024-03-23 23:30:00",
+            "n_train": 1938,
+            "n_purged_after_gap": 6,
+            "n_validation": 1992,
+            "train_classes": {
+              "Optimal": 847,
+              "Dry_Stress": 459,
+              "Adverse": 425,
+              "High_Humidity": 139,
+              "Heat_Stress": 68
+            },
+            "validation_classes": {
+              "Optimal": 825,
+              "Dry_Stress": 493,
+              "Adverse": 472,
+              "High_Humidity": 135,
+              "Heat_Stress": 67
+            }
+          },
+          {
+            "fold": 2,
+            "validation_start": "2024-03-24 00:00:00",
+            "validation_end": "2024-05-04 11:30:00",
+            "n_train": 3931,
+            "n_purged_after_gap": 5,
+            "n_validation": 1992,
+            "train_classes": {
+              "Optimal": 1668,
+              "Dry_Stress": 962,
+              "Adverse": 890,
+              "High_Humidity": 275,
+              "Heat_Stress": 136
+            },
+            "validation_classes": {
+              "Optimal": 872,
+              "Dry_Stress": 467,
+              "Adverse": 419,
+              "High_Humidity": 154,
+              "Heat_Stress": 80
+            }
+          },
+          {
+            "fold": 3,
+            "validation_start": "2024-05-04 12:00:00",
+            "validation_end": "2024-06-14 23:30:00",
+            "n_train": 5921,
+            "n_purged_after_gap": 7,
+            "n_validation": 1992,
+            "train_classes": {
+              "Optimal": 2537,
+              "Dry_Stress": 1424,
+              "Adverse": 1315,
+              "High_Humidity": 430,
+              "Heat_Stress": 215
+            },
+            "validation_classes": {
+              "Optimal": 848,
+              "Dry_Stress": 429,
+              "Adverse": 482,
+              "High_Humidity": 146,
+              "Heat_Stress": 87
+            }
+          },
+          {
+            "fold": 4,
+            "validation_start": "2024-06-15 00:00:00",
+            "validation_end": "2024-07-26 11:30:00",
+            "n_train": 7916,
+            "n_purged_after_gap": 4,
+            "n_validation": 1992,
+            "train_classes": {
+              "Optimal": 3390,
+              "Dry_Stress": 1858,
+              "Adverse": 1793,
+              "High_Humidity": 576,
+              "Heat_Stress": 299
+            },
+            "validation_classes": {
+              "Optimal": 867,
+              "Dry_Stress": 445,
+              "Adverse": 433,
+              "High_Humidity": 152,
+              "Heat_Stress": 95
+            }
+          },
+          {
+            "fold": 5,
+            "validation_start": "2024-07-26 12:00:00",
+            "validation_end": "2024-09-05 23:30:00",
+            "n_train": 9905,
+            "n_purged_after_gap": 7,
+            "n_validation": 1988,
+            "train_classes": {
+              "Optimal": 4263,
+              "Dry_Stress": 2293,
+              "Adverse": 2228,
+              "High_Humidity": 725,
+              "Heat_Stress": 396
+            },
+            "validation_classes": {
+              "Optimal": 835,
+              "Dry_Stress": 496,
+              "Adverse": 438,
+              "High_Humidity": 140,
+              "Heat_Stress": 79
+            }
+          }
+        ]
+      }
+    },
+    "T2": {
+      "n_ok": 3932,
+      "coverage": 0.26213333333333333,
+      "median_horizon_h": 24.0,
+      "status_counts": {
+        "no_reading_in_window": 10991,
+        "ok": 3932,
+        "series_ended": 77
+      },
+      "persistence_dev": {
+        "n": 3161,
+        "agreement": 0.34988927554571336,
+        "expected_if_independent": 0.2939964197074817,
+        "majority_share": 0.42454919329326163
+      },
+      "design_preview": {
+        "gap_start": "2024-09-06 00:00:00",
+        "test_start": "2024-09-07 00:00:00",
+        "n_dev_rows": 11952,
+        "n_dev_supervised": 3161,
+        "n_dev_purged": 0,
+        "n_test_supervised": 760,
+        "test_classes": {
+          "Optimal": 327,
+          "Dry_Stress": 166,
+          "Adverse": 168,
+          "High_Humidity": 68,
+          "Heat_Stress": 31
+        },
+        "temporal_folds": [
+          {
+            "fold": 1,
+            "validation_start": "2024-02-11 12:00:00",
+            "validation_end": "2024-03-23 23:30:00",
+            "n_train": 505,
+            "n_purged_after_gap": 0,
+            "n_validation": 555,
+            "train_classes": {
+              "Optimal": 231,
+              "Dry_Stress": 104,
+              "Adverse": 115,
+              "High_Humidity": 38,
+              "Heat_Stress": 17
+            },
+            "validation_classes": {
+              "Optimal": 227,
+              "Dry_Stress": 152,
+              "Adverse": 119,
+              "High_Humidity": 41,
+              "Heat_Stress": 16
+            }
+          },
+          {
+            "fold": 2,
+            "validation_start": "2024-03-24 00:00:00",
+            "validation_end": "2024-05-04 11:30:00",
+            "n_train": 1058,
+            "n_purged_after_gap": 1,
+            "n_validation": 529,
+            "train_classes": {
+              "Optimal": 456,
+              "Dry_Stress": 260,
+              "Adverse": 229,
+              "High_Humidity": 79,
+              "Heat_Stress": 34
+            },
+            "validation_classes": {
+              "Optimal": 223,
+              "Dry_Stress": 151,
+              "Adverse": 86,
+              "High_Humidity": 45,
+              "Heat_Stress": 24
+            }
+          },
+          {
+            "fold": 3,
+            "validation_start": "2024-05-04 12:00:00",
+            "validation_end": "2024-06-14 23:30:00",
+            "n_train": 1583,
+            "n_purged_after_gap": 0,
+            "n_validation": 545,
+            "train_classes": {
+              "Optimal": 679,
+              "Dry_Stress": 405,
+              "Adverse": 319,
+              "High_Humidity": 122,
+              "Heat_Stress": 58
+            },
+            "validation_classes": {
+              "Optimal": 212,
+              "Dry_Stress": 142,
+              "Adverse": 123,
+              "High_Humidity": 44,
+              "Heat_Stress": 24
+            }
+          },
+          {
+            "fold": 4,
+            "validation_start": "2024-06-15 00:00:00",
+            "validation_end": "2024-07-26 11:30:00",
+            "n_train": 2125,
+            "n_purged_after_gap": 0,
+            "n_validation": 512,
+            "train_classes": {
+              "Optimal": 888,
+              "Dry_Stress": 550,
+              "Adverse": 439,
+              "High_Humidity": 166,
+              "Heat_Stress": 82
+            },
+            "validation_classes": {
+              "Optimal": 213,
+              "Dry_Stress": 127,
+              "Adverse": 103,
+              "High_Humidity": 38,
+              "Heat_Stress": 31
+            }
+          },
+          {
+            "fold": 5,
+            "validation_start": "2024-07-26 12:00:00",
+            "validation_end": "2024-09-05 23:30:00",
+            "n_train": 2638,
+            "n_purged_after_gap": 0,
+            "n_validation": 506,
+            "train_classes": {
+              "Optimal": 1104,
+              "Dry_Stress": 678,
+              "Adverse": 542,
+              "High_Humidity": 202,
+              "Heat_Stress": 112
+            },
+            "validation_classes": {
+              "Optimal": 232,
+              "Dry_Stress": 119,
+              "Adverse": 106,
+              "High_Humidity": 30,
+              "Heat_Stress": 19
+            }
+          }
+        ]
+      }
+    }
+  }
+}

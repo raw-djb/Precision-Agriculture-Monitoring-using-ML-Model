@@ -1,0 +1,194 @@
+{
+  "timestamps": {
+    "rows": 15000,
+    "first_timestamp": "2024-01-01 00:00:00",
+    "last_timestamp": "2024-11-08 11:30:00",
+    "duplicate_timestamps_all_sensors": 0,
+    "stream_interval_min_minutes": 30.0,
+    "stream_interval_max_minutes": 30.0,
+    "stream_intervals_not_30min": 0,
+    "sensor_interval_median_hours": 10.5,
+    "sensor_interval_p95_hours": 44.5,
+    "sensor_interval_max_hours": 134.0,
+    "sensor_intervals_over_24h": 2924,
+    "days_covered": 313,
+    "rows_per_full_day_median": 48.0,
+    "days_with_fewer_than_48_rows": 1
+  },
+  "cycles_and_drift": {
+    "class_vs_month": {
+      "chi2": 36.521661918706904,
+      "p_value": 0.6276349917255677,
+      "cramers_v": 0.024671732110084645
+    },
+    "class_vs_hour": {
+      "chi2": 5953.066540653057,
+      "p_value": 0.0,
+      "cramers_v": 0.31498853261277776
+    },
+    "max_hour_share": {
+      "soil_moisture_pct": 0.001,
+      "relative_humidity_pct": 0.693,
+      "air_temperature_c": 0.851,
+      "soil_temperature_c": 0.789,
+      "evapotranspiration_mm": 0.955,
+      "solar_radiation_w_m2": 0.949,
+      "light_intensity_lux": 0.929,
+      "leaf_wetness_pct": 0.287,
+      "rainfall_mm": 0.001,
+      "soil_ph": 0.002,
+      "soil_ec_ds_m": 0.002,
+      "nitrogen_mg_kg": 0.002,
+      "phosphorus_mg_kg": 0.001,
+      "potassium_mg_kg": 0.003,
+      "atmospheric_pressure_hpa": 0.001,
+      "wind_speed_m_s": 0.001,
+      "wind_direction_deg": 0.002,
+      "co2_ppm": 0.002
+    },
+    "max_month_share_any_variable": 0.0007929525122840323
+  },
+  "lag1_merged_stream": {
+    "raw": {
+      "soil_moisture_pct": -0.005,
+      "relative_humidity_pct": 0.682,
+      "air_temperature_c": 0.837,
+      "soil_temperature_c": 0.777,
+      "evapotranspiration_mm": 0.936,
+      "solar_radiation_w_m2": 0.921,
+      "light_intensity_lux": 0.902,
+      "leaf_wetness_pct": 0.279,
+      "rainfall_mm": 0.005,
+      "soil_ph": 0.002,
+      "soil_ec_ds_m": 0.0,
+      "nitrogen_mg_kg": 0.005,
+      "phosphorus_mg_kg": 0.005,
+      "potassium_mg_kg": -0.005,
+      "atmospheric_pressure_hpa": -0.006,
+      "wind_speed_m_s": 0.008,
+      "wind_direction_deg": -0.003,
+      "co2_ppm": 0.009
+    },
+    "after_hour_removal": {
+      "soil_moisture_pct": -0.005,
+      "relative_humidity_pct": 0.002,
+      "air_temperature_c": -0.002,
+      "soil_temperature_c": 0.004,
+      "evapotranspiration_mm": 0.012,
+      "solar_radiation_w_m2": -0.002,
+      "light_intensity_lux": -0.006,
+      "leaf_wetness_pct": -0.004,
+      "rainfall_mm": 0.006,
+      "soil_ph": 0.002,
+      "soil_ec_ds_m": -0.0,
+      "nitrogen_mg_kg": 0.004,
+      "phosphorus_mg_kg": 0.005,
+      "potassium_mg_kg": -0.005,
+      "atmospheric_pressure_hpa": -0.006,
+      "wind_speed_m_s": 0.008,
+      "wind_direction_deg": -0.003,
+      "co2_ppm": 0.009
+    }
+  },
+  "lead_lag": {
+    "selected": [
+      {
+        "predictor": "solar_radiation_w_m2",
+        "response": "air_temperature_c",
+        "lag_hours": 0.0,
+        "correlation": 0.819,
+        "correlation_hour_removed": 0.004
+      },
+      {
+        "predictor": "solar_radiation_w_m2",
+        "response": "soil_temperature_c",
+        "lag_hours": 0.0,
+        "correlation": 0.789,
+        "correlation_hour_removed": 0.004
+      },
+      {
+        "predictor": "air_temperature_c",
+        "response": "soil_temperature_c",
+        "lag_hours": 0.0,
+        "correlation": 0.961,
+        "correlation_hour_removed": 0.801
+      },
+      {
+        "predictor": "air_temperature_c",
+        "response": "relative_humidity_pct",
+        "lag_hours": 0.0,
+        "correlation": -0.766,
+        "correlation_hour_removed": 0.007
+      },
+      {
+        "predictor": "relative_humidity_pct",
+        "response": "leaf_wetness_pct",
+        "lag_hours": 0.0,
+        "correlation": 0.637,
+        "correlation_hour_removed": 0.41
+      },
+      {
+        "predictor": "rainfall_mm",
+        "response": "soil_moisture_pct",
+        "lag_hours": 0.0,
+        "correlation": 0.168,
+        "correlation_hour_removed": 0.167
+      },
+      {
+        "predictor": "rainfall_mm",
+        "response": "relative_humidity_pct",
+        "lag_hours": 6.0,
+        "correlation": 0.006,
+        "correlation_hour_removed": 0.003
+      },
+      {
+        "predictor": "soil_moisture_pct",
+        "response": "class=Dry_Stress",
+        "lag_hours": 0.0,
+        "correlation": -0.727,
+        "correlation_hour_removed": -0.727
+      },
+      {
+        "predictor": "relative_humidity_pct",
+        "response": "class=High_Humidity",
+        "lag_hours": 0.0,
+        "correlation": 0.471,
+        "correlation_hour_removed": 0.377
+      },
+      {
+        "predictor": "air_temperature_c",
+        "response": "class=Heat_Stress",
+        "lag_hours": 0.0,
+        "correlation": 0.352,
+        "correlation_hour_removed": 0.302
+      }
+    ],
+    "max_abs_hour_removed_non_simultaneous": 0.022163111064287398
+  },
+  "sensor_trends": {
+    "series_tested": 540,
+    "raw_p_below_0.05": 27,
+    "significant_after_fdr": 0
+  },
+  "targets": {
+    "T1": {
+      "usable": 14970,
+      "coverage": 0.998,
+      "partition_counts": {
+        "development": 11948,
+        "test": 2970,
+        "gap": 48,
+        "purged": 4
+      }
+    },
+    "T2": {
+      "usable": 3932,
+      "coverage": 0.26213333333333333,
+      "partition_counts": {
+        "development": 3161,
+        "test": 760,
+        "gap": 11
+      }
+    }
+  }
+}

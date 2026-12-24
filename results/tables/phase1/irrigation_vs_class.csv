@@ -1,0 +1,16 @@
+column,class,n,values,min,median,max,share_above_zero
+irrigation_status,Adverse,3361,{'Off': 3361},,,,
+irrigation_status,Dry_Stress,3557,{'On': 3557},,,,
+irrigation_status,Heat_Stress,605,{'Off': 605},,,,
+irrigation_status,High_Humidity,1094,{'Off': 1094},,,,
+irrigation_status,Optimal,6383,{'Off': 6383},,,,
+irrigation_amount_l,Adverse,3361,,0.0,0.0,0.0,0.0
+irrigation_amount_l,Dry_Stress,3557,,10.01,44.74,79.99,1.0
+irrigation_amount_l,Heat_Stress,605,,0.0,0.0,0.0,0.0
+irrigation_amount_l,High_Humidity,1094,,0.0,0.0,0.0,0.0
+irrigation_amount_l,Optimal,6383,,0.0,0.0,0.0,0.0
+water_flow_rate_l_min,Adverse,3361,,0.0,0.0,0.0,0.0
+water_flow_rate_l_min,Dry_Stress,3557,,2.0,8.4,15.0,1.0
+water_flow_rate_l_min,Heat_Stress,605,,0.0,0.0,0.0,0.0
+water_flow_rate_l_min,High_Humidity,1094,,0.0,0.0,0.0,0.0
+water_flow_rate_l_min,Optimal,6383,,0.0,0.0,0.0,0.0

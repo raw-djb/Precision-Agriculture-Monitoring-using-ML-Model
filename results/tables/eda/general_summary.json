@@ -1,0 +1,101 @@
+{
+  "rows": 15000,
+  "missing_cells": 0,
+  "numeric_predictors": 18,
+  "imbalance_ratio_max_over_min": 10.550413223140495,
+  "pairs_abs_corr_over_0.9": [
+    {
+      "method": "pearson",
+      "variable_a": "air_temperature_c",
+      "variable_b": "soil_temperature_c",
+      "correlation": 0.9614300025048754
+    },
+    {
+      "method": "pearson",
+      "variable_a": "air_temperature_c",
+      "variable_b": "evapotranspiration_mm",
+      "correlation": 0.9105388712131728
+    },
+    {
+      "method": "pearson",
+      "variable_a": "evapotranspiration_mm",
+      "variable_b": "solar_radiation_w_m2",
+      "correlation": 0.9733528778420314
+    },
+    {
+      "method": "pearson",
+      "variable_a": "evapotranspiration_mm",
+      "variable_b": "light_intensity_lux",
+      "correlation": 0.9632089585471985
+    },
+    {
+      "method": "pearson",
+      "variable_a": "solar_radiation_w_m2",
+      "variable_b": "light_intensity_lux",
+      "correlation": 0.989516138233935
+    },
+    {
+      "method": "spearman",
+      "variable_a": "air_temperature_c",
+      "variable_b": "soil_temperature_c",
+      "correlation": 0.9626613092590992
+    },
+    {
+      "method": "spearman",
+      "variable_a": "air_temperature_c",
+      "variable_b": "evapotranspiration_mm",
+      "correlation": 0.9448176323755901
+    },
+    {
+      "method": "spearman",
+      "variable_a": "soil_temperature_c",
+      "variable_b": "evapotranspiration_mm",
+      "correlation": 0.9124241005958689
+    },
+    {
+      "method": "spearman",
+      "variable_a": "evapotranspiration_mm",
+      "variable_b": "solar_radiation_w_m2",
+      "correlation": 0.9131673349862853
+    },
+    {
+      "method": "spearman",
+      "variable_a": "evapotranspiration_mm",
+      "variable_b": "light_intensity_lux",
+      "correlation": 0.9095728568310664
+    },
+    {
+      "method": "spearman",
+      "variable_a": "solar_radiation_w_m2",
+      "variable_b": "light_intensity_lux",
+      "correlation": 0.995829235918387
+    }
+  ],
+  "pca_components_for_90pct": 12,
+  "pca_first_two_pct": 38.34124053831924,
+  "silhouette_mean_by_class": {
+    "Optimal": -0.024363221570039433,
+    "Dry_Stress": -0.07474880858704215,
+    "Adverse": -0.1862329281316215,
+    "High_Humidity": 0.18762564352103042,
+    "Heat_Stress": 0.21471228778382223
+  },
+  "silhouette_overall": -0.047477162583655384,
+  "max_fisher": {
+    "fisher_current_class": [
+      "soil_moisture_pct",
+      1.2097038533648752
+    ],
+    "fisher_T1_dev": [
+      "relative_humidity_pct",
+      0.000869282661379209
+    ],
+    "fisher_T2_dev": [
+      "evapotranspiration_mm",
+      0.16674356840205137
+    ]
+  },
+  "sensor_class_chi2_p": 0.6729204422908989,
+  "variables_differing_after_bonferroni": [],
+  "max_epsilon_squared": 0.0016341787078434276
+}

@@ -1,0 +1,266 @@
+{
+  "n_checks": 52,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "data_clean columns and order",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "data_clean row count",
+      "passed": true,
+      "detail": "15000"
+    },
+    {
+      "check": "row_id unique and 0-based",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "data_clean no missing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "data_clean target classes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "data_clean values equal original",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "data_clean types",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "irrigation preserved in metadata",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "irrigation absent from data_clean",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "source_file_line",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T1 row count",
+      "passed": true,
+      "detail": "15000"
+    },
+    {
+      "check": "T1 same sensor",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T1 strictly future",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T1 label matches source row",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T1 time matches source row",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T1 unusable rows have no label",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T1 classes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T2 row count",
+      "passed": true,
+      "detail": "15000"
+    },
+    {
+      "check": "T2 same sensor",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T2 strictly future",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T2 label matches source row",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T2 time matches source row",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T2 unusable rows have no label",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T2 classes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "T2 within 24h +-2h",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "temporal_features rows",
+      "passed": true,
+      "detail": "15000"
+    },
+    {
+      "check": "temporal_features columns",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "first reading of each sensor has no lag",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "no infinite values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A base feature count",
+      "passed": true,
+      "detail": "20"
+    },
+    {
+      "check": "A no forbidden predictors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A history only from own variables",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A_noP base feature count",
+      "passed": true,
+      "detail": "16"
+    },
+    {
+      "check": "A_noP no forbidden predictors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "A_noP history only from own variables",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "B base feature count",
+      "passed": true,
+      "detail": "17"
+    },
+    {
+      "check": "B no forbidden predictors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "B history only from own variables",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "B_noP base feature count",
+      "passed": true,
+      "detail": "13"
+    },
+    {
+      "check": "B_noP no forbidden predictors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "B_noP history only from own variables",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "truncation test at 25% of time",
+      "passed": true,
+      "detail": "max diff 7.28e-12"
+    },
+    {
+      "check": "truncation test at 60% of time",
+      "passed": true,
+      "detail": "max diff 7.28e-12"
+    },
+    {
+      "check": "truncation test at 90% of time",
+      "passed": true,
+      "detail": "max diff 7.28e-12"
+    },
+    {
+      "check": "Exploratory_Data columns and order",
+      "passed": true,
+      "detail": "33"
+    },
+    {
+      "check": "Exploratory_Data one row per column",
+      "passed": true,
+      "detail": "32"
+    },
+    {
+      "check": "Exploratory_temporal columns and order",
+      "passed": true,
+      "detail": "18"
+    },
+    {
+      "check": "Exploratory_temporal rows",
+      "passed": true,
+      "detail": "558"
+    },
+    {
+      "check": "Exploratory_temporal no missing",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "class_distribution totals",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "quality report has no review items",
+      "passed": true,
+      "detail": "0"
+    },
+    {
+      "check": "original unchanged",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

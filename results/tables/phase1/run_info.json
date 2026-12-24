@@ -1,0 +1,15 @@
+{
+  "input_file": "precision_agriculture_dataset.csv",
+  "sha256_before": "f7129d10677bdce18b177529f482f497e1f37732800eb32ab2415083528beba2",
+  "unchanged_after_run": true,
+  "matches_recorded_original": true,
+  "shape": [
+    15000,
+    32
+  ],
+  "shape_matches_expected": true,
+  "python": "3.13.2",
+  "pandas": "3.0.5",
+  "sklearn": "1.9.1",
+  "seed": 42
+}

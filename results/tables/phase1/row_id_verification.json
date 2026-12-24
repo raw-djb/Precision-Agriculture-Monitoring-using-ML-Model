@@ -1,0 +1,8 @@
+{
+  "definition": "0-based data row position",
+  "mapping": "source_file_line = row_id + 2",
+  "data_lines": 15000,
+  "rows_loaded": 15000,
+  "mismatches": 0,
+  "verified": true
+}

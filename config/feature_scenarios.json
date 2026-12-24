@@ -1,0 +1,21 @@
+{
+  "_note": "Reconstructed file (the original was missing from the ZIP). Group definitions follow reports/progress and reports/audit report 08: A=20, A_noP=16, B=17, B_noP=13. Column ORDER inside each group is reconstructed and may differ from the original file.",
+  "target": "environmental_condition",
+  "label_inputs_L3": ["soil_moisture_pct", "relative_humidity_pct", "air_temperature_c"],
+  "proxies_P4": ["soil_temperature_c", "evapotranspiration_mm", "solar_radiation_w_m2", "light_intensity_lux"],
+  "other_R13": [
+    "leaf_wetness_pct", "rainfall_mm", "soil_ph", "soil_ec_ds_m", "nitrogen_mg_kg",
+    "phosphorus_mg_kg", "potassium_mg_kg", "atmospheric_pressure_hpa", "wind_speed_m_s",
+    "wind_direction_deg", "co2_ppm", "crop_type", "growth_stage"
+  ],
+  "scenarios": {
+    "A": ["label_inputs_L3", "proxies_P4", "other_R13"],
+    "A_noP": ["label_inputs_L3", "other_R13"],
+    "B": ["proxies_P4", "other_R13"],
+    "B_noP": ["other_R13"]
+  },
+  "expected_counts": {"A": 20, "A_noP": 16, "B": 17, "B_noP": 13},
+  "excluded_leakage": ["irrigation_status", "irrigation_amount_l", "water_flow_rate_l_min"],
+  "excluded_metadata": ["field_zone", "latitude", "longitude", "battery_level_pct", "signal_strength_dbm", "sensor_status"],
+  "identifiers": ["timestamp", "sensor_node_id"]
+}

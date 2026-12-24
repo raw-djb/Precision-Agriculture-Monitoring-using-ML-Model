@@ -1,0 +1,11 @@
+{
+  "random_seed": 42,
+  "target_column": "environmental_condition",
+  "dataset_sha256": "f7129d10677bdce18b177529f482f497e1f37732800eb32ab2415083528beba2",
+  "files_without_suffix": "T1",
+  "suffix_T2": "_T2",
+  "n_splits": 10,
+  "n_repeats": 3,
+  "additional_n_splits": 5,
+  "rows": "development supervised"
+}

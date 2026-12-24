@@ -1,0 +1,7 @@
+kind,row_id,timestamp,y_true,y_pred,confidence
+"correct, high confidence",13481,2024-10-07 20:30:00,High_Humidity,High_Humidity,0.99989
+"correct, high confidence",12627,2024-09-20 01:30:00,High_Humidity,High_Humidity,0.91562
+"wrong, high confidence",14243,2024-10-23 17:30:00,Optimal,High_Humidity,0.99941
+"wrong, high confidence",12764,2024-09-22 22:00:00,Dry_Stress,High_Humidity,0.99924
+lowest confidence,12529,2024-09-18 00:30:00,Optimal,Adverse,0.27409
+lowest confidence,13000,2024-09-27 20:00:00,Optimal,Optimal,0.27447

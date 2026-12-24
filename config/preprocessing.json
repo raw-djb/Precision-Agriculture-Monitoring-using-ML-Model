@@ -1,0 +1,12 @@
+{
+  "_note": "Reconstructed file (the original was missing from the ZIP). Values follow reports/pipeline_documentation.md: lags 1 and 2, windows 24 h and 72 h, std over 24 h, median imputation, no scaling or clipping by default, Isolation Forest contamination 0.01. lof_neighbors and ljung_box_lag are NOT documented anywhere in the ZIP: 20 and 10 are scikit-learn / common defaults chosen here.",
+  "imputer": "median",
+  "scaler": "none",
+  "outlier_clip_quantiles": null,
+  "lags": [1, 2],
+  "rolling_windows_hours": [24, 72],
+  "rolling_std_window_hours": 24,
+  "isolation_forest_contamination": 0.01,
+  "lof_neighbors": 20,
+  "ljung_box_lag": 10
+}

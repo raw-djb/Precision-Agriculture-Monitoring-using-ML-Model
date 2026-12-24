@@ -1,0 +1,20 @@
+column_or_row_rule,action,reason,evidence,fixed_or_learned
+row_id,create,traceability,0-based file position; line = row_id + 2,fixed
+timestamp,parse YYYY-MM-DD HH:MM:SS,type conversion,all rows share this format,fixed
+categorical columns,store as string,type conversion,no case or space variants,fixed
+all columns: missing values,none needed,no missing values,0 missing cells,fixed
+all rows: duplicates,none removed,no duplicates,0 duplicate rows,fixed
+all numeric: range rules,no row changed or removed,no value outside assumed limits,0 values outside,fixed
+statistical outliers,"kept, only reported",may be real events (assignment p4),see Exploratory_Data.csv,fixed
+engineered missing history,left blank; imputed inside training folds,series starts,temporal_features.csv,learned
+irrigation_status,exclude from predictors; keep in data_metadata.csv,direct target leakage,irrigation_vs_class.csv: non-zero/On exactly for Dry_Stress,fixed
+irrigation_amount_l,exclude from predictors; keep in data_metadata.csv,direct target leakage,irrigation_vs_class.csv: non-zero/On exactly for Dry_Stress,fixed
+water_flow_rate_l_min,exclude from predictors; keep in data_metadata.csv,direct target leakage,irrigation_vs_class.csv: non-zero/On exactly for Dry_Stress,fixed
+field_zone,not a predictor,identifier or audit metadata,working decision,fixed
+latitude,not a predictor,identifier or audit metadata,working decision,fixed
+longitude,not a predictor,identifier or audit metadata,working decision,fixed
+battery_level_pct,not a predictor,identifier or audit metadata,working decision,fixed
+signal_strength_dbm,not a predictor,identifier or audit metadata,working decision,fixed
+sensor_status,not a predictor,identifier or audit metadata,working decision,fixed
+timestamp,not a predictor,identifier or audit metadata,working decision,fixed
+sensor_node_id,not a predictor,identifier or audit metadata,working decision,fixed

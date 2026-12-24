@@ -1,0 +1,15 @@
+{
+  "sensors": 30,
+  "zones": 5,
+  "zones_per_sensor_min": 5,
+  "zones_per_sensor_max": 5,
+  "stable_sensors": 0,
+  "median_distinct_coordinates_per_sensor": 492.5,
+  "median_km_between_consecutive_readings_of_a_sensor": 119.41166206414412,
+  "share_of_consecutive_readings_changing_zone": 0.7970902940348821,
+  "study_area_km_north_south": 267.09664388000004,
+  "study_area_km_east_west": 195.96151621427722,
+  "zone_centre_max_separation_km": 2.19121264744379,
+  "missing_coordinates": 0,
+  "spatial_generalisation_supported": false
+}

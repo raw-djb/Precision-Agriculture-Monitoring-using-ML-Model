@@ -1,0 +1,11 @@
+target,kind,n,better,worse
+T1,scenario,44,0,0
+T1,vs_logreg,40,26,0
+T1,vs_majority,44,26,0
+T1,vs_persistence,44,0,40
+T1,vs_stratified_random,44,0,35
+T2,scenario,44,19,1
+T2,vs_logreg,40,23,6
+T2,vs_majority,44,38,0
+T2,vs_persistence,44,0,43
+T2,vs_stratified_random,44,13,11

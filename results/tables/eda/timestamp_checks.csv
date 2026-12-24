@@ -1,0 +1,15 @@
+check,value
+rows,15000
+first_timestamp,2024-01-01 00:00:00
+last_timestamp,2024-11-08 11:30:00
+duplicate_timestamps_all_sensors,0
+stream_interval_min_minutes,30.0
+stream_interval_max_minutes,30.0
+stream_intervals_not_30min,0
+sensor_interval_median_hours,10.5
+sensor_interval_p95_hours,44.5
+sensor_interval_max_hours,134.0
+sensor_intervals_over_24h,2924
+days_covered,313
+rows_per_full_day_median,48.0
+days_with_fewer_than_48_rows,1

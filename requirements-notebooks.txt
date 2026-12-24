@@ -1,0 +1,2 @@
+# Extra packages to open and run the notebooks (not needed for the command-line scripts)
+jupyterlab

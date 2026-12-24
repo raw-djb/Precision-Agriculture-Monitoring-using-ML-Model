@@ -1,0 +1,38 @@
+{
+  "A": {
+    "n": 20,
+    "expected": 20,
+    "count_ok": true,
+    "no_repeats": true,
+    "forbidden_present": [],
+    "future_or_target_named": [],
+    "absent_from_data": []
+  },
+  "A_noP": {
+    "n": 16,
+    "expected": 16,
+    "count_ok": true,
+    "no_repeats": true,
+    "forbidden_present": [],
+    "future_or_target_named": [],
+    "absent_from_data": []
+  },
+  "B": {
+    "n": 17,
+    "expected": 17,
+    "count_ok": true,
+    "no_repeats": true,
+    "forbidden_present": [],
+    "future_or_target_named": [],
+    "absent_from_data": []
+  },
+  "B_noP": {
+    "n": 13,
+    "expected": 13,
+    "count_ok": true,
+    "no_repeats": true,
+    "forbidden_present": [],
+    "future_or_target_named": [],
+    "absent_from_data": []
+  }
+}

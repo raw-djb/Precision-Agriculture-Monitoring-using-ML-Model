@@ -1,0 +1,12 @@
+method,variable_a,variable_b,correlation
+pearson,air_temperature_c,soil_temperature_c,0.9614300025048754
+pearson,air_temperature_c,evapotranspiration_mm,0.9105388712131728
+pearson,evapotranspiration_mm,solar_radiation_w_m2,0.9733528778420314
+pearson,evapotranspiration_mm,light_intensity_lux,0.9632089585471985
+pearson,solar_radiation_w_m2,light_intensity_lux,0.989516138233935
+spearman,air_temperature_c,soil_temperature_c,0.9626613092590992
+spearman,air_temperature_c,evapotranspiration_mm,0.9448176323755901
+spearman,soil_temperature_c,evapotranspiration_mm,0.9124241005958689
+spearman,evapotranspiration_mm,solar_radiation_w_m2,0.9131673349862853
+spearman,evapotranspiration_mm,light_intensity_lux,0.9095728568310664
+spearman,solar_radiation_w_m2,light_intensity_lux,0.995829235918387

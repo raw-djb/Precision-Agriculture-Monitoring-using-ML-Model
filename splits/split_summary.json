@@ -1,0 +1,40 @@
+{
+  "rule": "latest 20% of rows by time is the test; 24 h gap before it; training targets must be observed before the next block",
+  "gap_start": "2024-09-06 00:00:00",
+  "test_start": "2024-09-07 00:00:00",
+  "test_end": "2024-11-08 11:30:00",
+  "development_start": "2024-01-01 00:00:00",
+  "rows": {
+    "development": 11952,
+    "gap": 48,
+    "test": 3000
+  },
+  "gap_hours": 24,
+  "dataset_sha256": "f7129d10677bdce18b177529f482f497e1f37732800eb32ab2415083528beba2",
+  "targets": {
+    "T1": {
+      "development_supervised": 11948,
+      "test_supervised": 2970,
+      "development_purged_at_test": 4,
+      "test_class_counts": {
+        "Optimal": 1232,
+        "Dry_Stress": 727,
+        "Adverse": 673,
+        "High_Humidity": 214,
+        "Heat_Stress": 124
+      }
+    },
+    "T2": {
+      "development_supervised": 3161,
+      "test_supervised": 760,
+      "development_purged_at_test": 0,
+      "test_class_counts": {
+        "Optimal": 327,
+        "Adverse": 168,
+        "Dry_Stress": 166,
+        "High_Humidity": 68,
+        "Heat_Stress": 31
+      }
+    }
+  }
+}

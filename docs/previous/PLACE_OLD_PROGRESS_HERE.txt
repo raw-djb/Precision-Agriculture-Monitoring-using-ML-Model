@@ -1,0 +1,1 @@
+Optional: the earlier progress file PROJECT_PROGRESS_2026-12-19.md, referenced by PROJECT_PROGRESS.md. No script reads this folder. It was not part of the ZIP.

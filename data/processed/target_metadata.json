@@ -1,0 +1,63 @@
+{
+  "rules": {
+    "same_sensor_only": true,
+    "strictly_later": true,
+    "T1": "next distinct timestamp of the same sensor",
+    "T2": "closest reading to t+24h within +-2h; tie takes earlier",
+    "conflicting_duplicate_timestamp": "ambiguous_label",
+    "horizon_h": "reporting only, never a predictor"
+  },
+  "targets": {
+    "T1": {
+      "rows": 15000,
+      "usable": 14970,
+      "status_counts": {
+        "ok": 14970,
+        "no_later_reading": 30
+      },
+      "class_counts": {
+        "Optimal": 6371,
+        "Dry_Stress": 3547,
+        "Adverse": 3357,
+        "High_Humidity": 1091,
+        "Heat_Stress": 604
+      },
+      "horizon_h": {
+        "count": 14970.0,
+        "mean": 14.973,
+        "std": 14.696,
+        "min": 0.5,
+        "25%": 4.5,
+        "50%": 10.5,
+        "75%": 20.5,
+        "max": 134.0
+      }
+    },
+    "T2": {
+      "rows": 15000,
+      "usable": 3932,
+      "status_counts": {
+        "no_reading_in_window": 10991,
+        "ok": 3932,
+        "series_ended": 77
+      },
+      "class_counts": {
+        "Optimal": 1676,
+        "Dry_Stress": 966,
+        "Adverse": 822,
+        "High_Humidity": 304,
+        "Heat_Stress": 164
+      },
+      "horizon_h": {
+        "count": 3932.0,
+        "mean": 23.993,
+        "std": 1.225,
+        "min": 22.0,
+        "25%": 23.0,
+        "50%": 24.0,
+        "75%": 25.0,
+        "max": 26.0
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "_note": "Reconstructed file (the original was missing from the ZIP). targets, schemes, baselines, scenarios, models and the C1 grid follow reports/ml_experiments.md and the code. The block 'preprocessing_experiments' is only partly documented: the number of models per variant (C2=3, C3=4+4, C4=5, C5=5, H_hour=5, CW=4, SMOTE=2) comes from the report table; WHICH models and scenarios were used is a reconstruction. The original grid had 628 units; this file gives 608 (480 C1 units + 4 x 32). See MISSING_FILES_REPORT.md.",
+  "targets": ["T1", "T2"],
+  "schemes": ["temporal", "stratified_5fold", "stratified_10fold", "group_sensor", "group_zone"],
+  "baselines": ["majority", "stratified_random", "persistence", "hour_of_day"],
+  "scenarios": ["A", "A_noP", "B", "B_noP"],
+  "models": ["nb", "tree", "logreg", "knn", "svm", "rf", "extra_trees", "xgboost", "lightgbm", "mlp", "stacking"],
+  "preprocessing_experiments": {
+    "C2_knn_impute": {"scenarios": ["A"], "models": ["logreg", "nb", "lightgbm"]},
+    "C3_no_scaling": {"scenarios": ["A"], "models": ["logreg", "knn", "svm", "mlp"]},
+    "C3_robust": {"scenarios": ["A"], "models": ["logreg", "knn", "svm", "mlp"]},
+    "C4_clip": {"scenarios": ["A"], "models": ["logreg", "knn", "svm", "rf", "lightgbm"]},
+    "C5_temporal": {"scenarios": ["A"], "models": ["logreg", "nb", "lightgbm", "rf", "xgboost"]},
+    "H_hour": {"scenarios": ["A"], "models": ["logreg", "nb", "lightgbm", "rf", "xgboost"]},
+    "CW_balanced": {"scenarios": ["A"], "models": ["logreg", "svm", "rf", "lightgbm"]},
+    "SMOTE": {"scenarios": ["A"], "models": ["rf", "logreg"]},
+    "FS_k10": {
+  "scenarios": ["A"],
+  "models": ["logreg", "rf", "lightgbm"]
+    }
+  },
+  "selection_rule": "highest mean macro-F1 over the chronological validation folds among learned models in configuration C1; ties broken by fewer features; fixed before the test set is scored"
+}
