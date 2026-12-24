@@ -1,4 +1,3 @@
-"""Step 1: fixed, documented cleaning. No imputation, scaling, clipping or selection here."""
 import pandas as pd
 import config as C
 import data_checks as D
@@ -8,7 +7,7 @@ CATEGORICAL = ["sensor_node_id", "field_zone", "crop_type", "growth_stage",
 
 
 def load_typed(path=C.RAW_CSV):
-    """Read the original file, check it, and apply type conversions only."""
+
     if C.sha256(path) != C.EXPECTED_SHA256:
         raise SystemExit("STOP: input differs from the recorded original file.")
     text, df = D.load_raw(path)
