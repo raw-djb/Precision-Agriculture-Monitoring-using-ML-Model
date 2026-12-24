@@ -1,4 +1,3 @@
-"""Validate every Phase 2 output. Any failed check stops with a non-zero exit."""
 import json
 import numpy as np
 import pandas as pd
@@ -68,7 +67,6 @@ def run():
         roots = {c.split("__")[0] for c in s["engineered"] if "__" in c}
         check(f"{name} history only from own variables", roots <= set(s["base"]))
 
-    # truncation test: removing the future must not change any feature
     for q in (0.25, 0.6, 0.9):
         cut = raw[C.TIME].quantile(q)
         part = build_features(raw[raw[C.TIME] <= cut])
