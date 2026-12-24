@@ -1,9 +1,3 @@
-"""Per-sensor coverage and future-target construction.
-
-Rules: same sensor only; target strictly later than the input; if two rows share a
-sensor and timestamp with different labels, that target is ambiguous (not used);
-with identical labels the lowest row_id represents them; T2 ties take the earlier reading.
-"""
 import numpy as np
 import pandas as pd
 from config import TIME, SENSOR, TARGET, T2_HORIZON_H, T2_TOLERANCE_H
@@ -16,7 +10,7 @@ def _prepare(df):
 
 
 def _slots(group):
-    """One entry per distinct timestamp of a sensor."""
+
     s = group.groupby(TIME).agg(row_id=("row_id", "min"), label=(TARGET, "first"),
                                 n_labels=(TARGET, "nunique")).reset_index()
     return s
