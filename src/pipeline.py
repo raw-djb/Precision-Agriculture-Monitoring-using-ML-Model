@@ -1,4 +1,3 @@
-"""Model-ready loading and train-only preprocessing (used in the modelling phase)."""
 import json
 import numpy as np
 import pandas as pd
@@ -11,7 +10,6 @@ import config as C
 
 
 class QuantileClipper(TransformerMixin, BaseEstimator):
-    """Clip to quantiles learned from the training rows."""
 
     def __init__(self, low=0.01, high=0.99):
         self.low, self.high = low, high
@@ -40,7 +38,7 @@ def check_features(columns):
 
 
 def load_xy(scenario, target="T1", temporal=False):
-    """Return X, y and info (row_id, times, sensor, zone), in chronological order."""
+
     sets = json.loads((C.PROCESSED / "feature_sets.json").read_text())
     columns = sets[scenario]["base"] + (sets[scenario]["engineered"] if temporal else [])
     check_features(columns)
@@ -59,7 +57,7 @@ def load_xy(scenario, target="T1", temporal=False):
 
 def build_preprocessor(columns, categorical=("crop_type", "growth_stage"), imputer=None,
                        scaler=None, clip=None):
-    """Unfitted transformer. Put it inside a Pipeline so it is fitted on training rows only."""
+
     cfg = C.preprocessing_config()
     imputer = imputer or cfg["imputer"]
     scaler = scaler or cfg["scaler"]
