@@ -1,8 +1,3 @@
-"""Step 3: past-only features, computed separately for each sensor.
-
-For a reading at time t, only readings of the same sensor with timestamp <= t are used.
-Labels and irrigation columns are never used.
-"""
 import numpy as np
 import pandas as pd
 import config as C
@@ -57,7 +52,7 @@ def build_features(df, cfg=None):
 
 
 def feature_sets(df, cfg=None):
-    """A scenario only gets history of variables that belong to it."""
+    
     cfg = cfg or C.preprocessing_config()
     numeric = set(base_numeric(df))
     sets = {}
