@@ -1,4 +1,4 @@
-# Methodology decisions (Phase 0, 2026-12-21)
+# Methodology decisions (Phase 0)
 
 None of these has instructor approval. Status: **REQUIRED** (stated in the PDFs), **WORKING** (from your master instructions), **ASSUMPTION** (chosen here, change freely).
 
