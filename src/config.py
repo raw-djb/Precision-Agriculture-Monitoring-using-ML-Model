@@ -1,4 +1,3 @@
-"""Shared constants and helpers. All paths are relative to the project root."""
 import hashlib
 import json
 from pathlib import Path
@@ -11,7 +10,6 @@ SEED = 42
 TIME, SENSOR, TARGET = "timestamp", "sensor_node_id", "environmental_condition"
 CLASSES = ["Optimal", "Dry_Stress", "Adverse", "High_Humidity", "Heat_Stress"]
 
-# Phase 1 design assumptions (see reports/phase1_methodology.md)
 TEST_FRACTION, GAP_HOURS = 0.20, 24
 T2_HORIZON_H, T2_TOLERANCE_H = 24, 2
 
