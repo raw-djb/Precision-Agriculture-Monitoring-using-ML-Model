@@ -1,4 +1,3 @@
-"""Phase 1 tests: configuration, dataset integrity, row_id mapping, targets, purge rule."""
 import numpy as np
 import pandas as pd
 import pytest
@@ -10,8 +9,6 @@ import splits as S
 import temporal as T
 from conftest import need
 
-
-# ---- configuration (no dataset needed) -------------------------------------------------------------
 def test_scenario_counts():
     spec = C.load_scenarios()
     assert {k: len(v) for k, v in spec["features"].items()} == spec["expected_counts"]
@@ -42,16 +39,12 @@ def test_seed_and_hash_constants():
     assert C.SEED == 42
     assert len(C.EXPECTED_SHA256) == 64
 
-
-# ---- purge rule on a tiny hand-written table (unit test of the rule only) ---------------------------
 def test_purge_keeps_only_targets_observed_before_start():
     t = pd.DataFrame({"status": ["ok", "ok", "ok", "no_later_reading"],
                       "target_time": pd.to_datetime(["2024-01-01 10:00", "2024-01-01 12:00", "2024-01-01 13:00", None])})
     kept = S.purge(t, pd.Timestamp("2024-01-01 12:00"))
     assert kept.index.tolist() == [0]
 
-
-# ---- real dataset ---------------------------------------------------------------------------------
 def test_original_file_hash_and_shape():
     need(C.RAW_CSV)
     assert C.sha256(C.RAW_CSV) == C.EXPECTED_SHA256
@@ -66,7 +59,7 @@ def test_row_id_is_zero_based_and_maps_to_file_line():
     lines = C.RAW_CSV.read_text(encoding="utf-8").splitlines()
     assert len(lines) == len(df) + 1
     for rid in (0, 1, 1183, 7586, 10929, len(df) - 1):
-        line = lines[rid + 2 - 1]                      # source_file_line = row_id + 2 (1-based line numbers)
+        line = lines[rid + 2 - 1]                   
         assert line.startswith(str(df.loc[rid, C.TIME])), rid
 
 
