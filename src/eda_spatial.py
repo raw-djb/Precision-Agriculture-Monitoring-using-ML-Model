@@ -1,11 +1,10 @@
-"""Spatial metadata quality and the GroupKFold decision (workflow Phase 2, step 2)."""
 import numpy as np
 import pandas as pd
 import config as C
 from analysis_data import load
 from plot_style import plt, save, EDA_TABLES
 
-KM = 111.32   # km per degree of latitude (approximation)
+KM = 111.32   
 
 
 def km_distance(lat, lon, lat0, lon0):
