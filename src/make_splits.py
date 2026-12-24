@@ -1,4 +1,3 @@
-"""Workflow Phase 3: save every partition and fold once; all models reuse these files."""
 import json
 import numpy as np
 import pandas as pd
@@ -10,7 +9,6 @@ SPLITS = C.ROOT / "splits"
 
 
 def development(kind, gap_start, test_start):
-    """Supervised development rows: input before the gap, target observed before the test."""
     t = pd.read_csv(C.PROCESSED / f"targets_{kind}.csv", parse_dates=["timestamp", "target_time"])
     d = purge(t[t.timestamp < gap_start], test_start).sort_values(["timestamp", "row_id"]).reset_index(drop=True)
     meta = pd.read_csv(C.PROCESSED / "data_metadata.csv", usecols=["row_id", "field_zone"])
@@ -18,7 +16,7 @@ def development(kind, gap_start, test_start):
 
 
 def temporal_folds(t, d, gap_start, test_start):
-    """Same boundaries as splits.preview: 5 expanding folds on development timestamps."""
+
     all_dev = t[t.timestamp < gap_start]
     times = np.array(sorted(all_dev.timestamp.unique()))
     for k, (_, idx) in enumerate(TimeSeriesSplit(n_splits=5).split(times), 1):
@@ -30,7 +28,7 @@ def temporal_folds(t, d, gap_start, test_start):
 
 
 def all_folds(d):
-    """(scheme, repeat, fold, train_ids, validation_ids) for the non-temporal schemes."""
+
     ids, y = d.row_id.to_numpy(), d.target_label.to_numpy()
     rep = RepeatedStratifiedKFold(n_splits=10, n_repeats=3, random_state=C.SEED)
     for i, (a, b) in enumerate(rep.split(ids, y)):
