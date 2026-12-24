@@ -1,4 +1,3 @@
-"""Model definitions (standard values of the assignment's table, p5-7) and one fit/score function."""
 import time
 import warnings
 import numpy as np
@@ -40,7 +39,7 @@ def estimator(name, balanced=False):
         return LogisticRegression(C=1.0, max_iter=1000, class_weight=w)
     if name == "knn":
         return KNeighborsClassifier(n_neighbors=5, metric="euclidean", weights="uniform")
-    if name == "svm":       # probabilities by sigmoid calibration inside the training rows
+    if name == "svm":     
         return CalibratedClassifierCV(SVC(C=1.0, kernel="rbf", gamma="scale", class_weight=w, cache_size=800), cv=3, ensemble=False)
     if name == "rf":
         return RandomForestClassifier(n_estimators=100, max_features="sqrt", class_weight=w, random_state=s, n_jobs=1)
@@ -94,7 +93,6 @@ def build(model, columns, config):
 
 
 class Data:
-    """Predictor table indexed by row_id, plus target labels and times."""
 
     def __init__(self):
         clean = pd.read_csv(C.PROCESSED / "data_clean.csv", parse_dates=["timestamp"])
@@ -136,7 +134,6 @@ def baseline_proba(name, data, target, train, val):
 
 
 def fit_predict(data, model, target, scenario, config, train, val):
-    """Returns probabilities (n,5), predicted codes, fit seconds, inference seconds, fitted object, warnings."""
     t0 = time.time()
     if scenario == "none":
         proba, pred = baseline_proba(model, data, target, train, val)
