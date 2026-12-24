@@ -1,4 +1,3 @@
-"""Step 2: T1 and T2 future targets (rules in temporal.py)."""
 import pandas as pd
 import config as C
 import temporal as T
