@@ -1,9 +1,0 @@
-{
-  "name": "precision-agriculture-presentation",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Only needed to rebuild presentation/GroupXX_Presentation.pptx with presentation/build_slides.js",
-  "dependencies": {
-    "pptxgenjs": "^3.12.0"
-  }
-}
