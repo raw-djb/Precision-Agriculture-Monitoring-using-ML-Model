@@ -1,4 +1,3 @@
-"""Load the processed tables produced by Phase 2."""
 import pandas as pd
 import config as C
 from splits import boundaries
@@ -12,7 +11,7 @@ def load():
 
 
 def numeric_columns(df):
-    """The 18 numeric predictors of scenario A."""
+   
     return base_numeric(df)
 
 
