@@ -1,4 +1,3 @@
-"""Phase 3 tests: EDA outputs exist, are not empty, and use the schemas and file names of the workflow PDF."""
 import pandas as pd
 import pytest
 
@@ -39,8 +38,7 @@ def test_spatial_decision_document_exists():
 def test_sensor_zone_table_covers_all_sensors():
     need(EDA / "sensor_zone_cross_tab.csv")
     t = pd.read_csv(EDA / "sensor_zone_cross_tab.csv", index_col=0)
-    assert t.size > 0 and max(t.shape) >= 30          # 30 sensors (rows or columns, depending on orientation)
-
+    assert t.size > 0 and max(t.shape) >= 30       
 
 def test_lead_lag_flags_direction():
     need(EDA / "lead_lag_analysis.csv")
