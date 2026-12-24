@@ -1,5 +1,3 @@
-"""Final chronological test.  1) freeze the selection from validation folds  2) evaluate once.
-Run after ml_run.py:  python src/ml_test.py"""
 import json
 import pickle
 import time
